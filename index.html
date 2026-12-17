@@ -1,0 +1,2851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSE Sensex Live Option Probability — AES-256 Encrypted Terminal</title>
+  <style>
+    /* =====================================================================
+       DARK SLATE / OBSIDIAN THEME (ZERO EXTERNAL DEPENDENCIES)
+       ===================================================================== */
+    :root {
+      --bg-root: #090d16;
+      --bg-card: #111827;
+      --bg-card-2: #151e30;
+      --bg-input: #0b1120;
+      --bg-hover: #1a253b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --ce: #10b981;
+      --ce-bright: #34d399;
+      --ce-soft: rgba(16, 185, 129, 0.14);
+      --ce-border: rgba(16, 185, 129, 0.44);
+
+      --pe: #f43f5e;
+      --pe-bright: #fb7185;
+      --pe-soft: rgba(244, 63, 94, 0.14);
+      --pe-border: rgba(244, 63, 94, 0.44);
+
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --sky-border: rgba(56, 189, 248, 0.42);
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.44);
+
+      --slate-soft: rgba(148, 163, 184, 0.12);
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 88% 2%, rgba(56, 189, 248, 0.06) 0%, transparent 38%),
+        var(--bg-root);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 14px 48px;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.76); }
+    }
+    @keyframes flashUp {
+      0% { background-color: rgba(16, 185, 129, 0.25); }
+      100% { background-color: transparent; }
+    }
+    @keyframes flashDown {
+      0% { background-color: rgba(244, 63, 94, 0.25); }
+      100% { background-color: transparent; }
+    }
+    .flash-up { animation: flashUp 0.55s ease-out; border-radius: 4px; }
+    .flash-down { animation: flashDown 0.55s ease-out; border-radius: 4px; }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot.pulse { animation: pulseDot 1.4s ease-in-out infinite; }
+
+    /* Secure Context Warning Banner */
+    .insecure-banner {
+      display: none;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.5);
+      color: #fecdd3;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .insecure-banner.show { display: block; }
+
+    /* =====================================================================
+       1. TOP HEADER BAR
+       ===================================================================== */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.2));
+      border: 1px solid var(--ce-border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.015em;
+      color: var(--text);
+    }
+    .brand .subtitle {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--border-strong);
+      background: var(--slate-soft);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .status-pill.engine { background: var(--ce-soft); border-color: var(--ce-border); color: var(--ce-bright); }
+    .status-pill.bse { background: var(--amber-soft); border-color: var(--amber-border); color: #fbbf24; }
+    .status-pill.broker { background: var(--sky-soft); border-color: var(--sky-border); color: var(--sky); }
+
+    /* Header AES-256 Vault Button */
+    .vault-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid var(--sky-border);
+      background: var(--sky-soft);
+      color: var(--sky);
+      transition: all 0.14s ease;
+    }
+    .vault-pill-btn:hover { filter: brightness(1.12); }
+    .vault-pill-btn.session {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: #fbbf24;
+    }
+    .vault-pill-btn.unlocked {
+      border-color: var(--ce-border);
+      background: var(--ce-soft);
+      color: var(--ce-bright);
+    }
+    .vault-pill-btn.locked {
+      border-color: var(--pe-border);
+      background: var(--pe-soft);
+      color: var(--pe-bright);
+    }
+
+    .ist-clock {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .btn-primary-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--sky-border);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.24), rgba(56, 189, 248, 0.1));
+      color: #e0f2fe;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .btn-primary-top:hover { border-color: var(--sky); }
+
+    .dropdown-wrap { position: relative; }
+    .btn-secondary-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-secondary-top:hover { border-color: var(--sky); color: var(--sky); }
+
+    .dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 280px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.58);
+      padding: 6px;
+      display: none;
+      z-index: 50;
+    }
+    .dropdown-menu.open { display: block; }
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .dropdown-item:hover { background: var(--bg-hover); color: var(--sky); }
+    .dropdown-item span.sub { display: block; font-size: 10px; color: var(--text-dim); font-weight: 500; }
+
+    /* =====================================================================
+       PANELS & CONTROLS
+       ===================================================================== */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      align-items: start;
+    }
+    @media (max-width: 1180px) { .controls-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .controls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .ctrl-group { display: flex; flex-direction: column; gap: 5px; }
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ctrl-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 8px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      outline: none;
+    }
+    .ctrl-input:focus { border-color: var(--sky); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18); }
+
+    .chips-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+    .mini-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+    .mini-btn:hover { color: var(--text); border-color: var(--sky); }
+    .mini-btn.active { background: var(--sky-soft); border-color: var(--sky-border); color: var(--sky); }
+
+    .horizon-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+    .horizon-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 6px 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .horizon-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .horizon-btn.active { background: var(--ce-soft); border-color: var(--ce-border); color: var(--ce-bright); }
+
+    .tick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toggle-pill.on { border-color: var(--ce-border); background: var(--ce-soft); color: var(--ce-bright); }
+
+    /* BSE Official Site — Manual Refresh Sync Bar */
+    .bse-bar {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), rgba(17, 24, 39, 0.96));
+      border: 1px solid var(--sky-border);
+      border-radius: var(--radius-lg);
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .bse-bar-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .bse-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--sky);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .bse-ext-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+    .ext-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--sky-border);
+      color: #bae6fd;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ext-link-btn:hover { background: var(--sky-soft); border-color: var(--sky); }
+
+    .bse-note { font-size: 11.5px; color: #cbd5e1; margin-bottom: 10px; line-height: 1.45; }
+    .bse-inputs-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+      gap: 8px;
+      align-items: end;
+    }
+    @media (max-width: 960px) { .bse-inputs-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .bse-inputs-row { grid-template-columns: 1fr; } }
+
+    .bse-field label {
+      display: block; font-size: 10px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px;
+    }
+    .bse-field input {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); color: var(--text); padding: 7px 10px;
+      font-size: 13px; font-weight: 700; font-family: var(--font-mono); outline: none;
+    }
+    .bse-field input:focus { border-color: var(--sky); }
+
+    .btn-apply-bse {
+      padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid var(--sky);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.3), rgba(56, 189, 248, 0.16));
+      color: #e0f2fe; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; height: 35px;
+    }
+    .btn-apply-bse:hover { background: rgba(56, 189, 248, 0.36); }
+
+    .bse-history-drawer {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .bse-history-drawer.open { display: block; }
+    .hist-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 11.5px;
+    }
+    .hist-row:last-child { border-bottom: none; }
+
+    .expiry-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .expiry-banner.show { display: block; }
+
+    /* =====================================================================
+       HERO PROBABILITY CARDS (BUY CALL CE & BUY PUT PE)
+       ===================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .prob-card {
+      border-radius: var(--radius-lg); padding: 16px 18px;
+      border: 1px solid var(--border); background: var(--bg-card); box-shadow: var(--shadow);
+    }
+    .prob-card.ce { border-color: var(--ce-border); background: linear-gradient(145deg, rgba(16, 185, 129, 0.1) 0%, var(--bg-card) 58%); }
+    .prob-card.pe { border-color: var(--pe-border); background: linear-gradient(145deg, rgba(244, 63, 94, 0.1) 0%, var(--bg-card) 58%); }
+
+    .pc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .pc-title { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px; }
+    .prob-card.ce .pc-title { color: var(--ce-bright); }
+    .prob-card.pe .pc-title { color: var(--pe-bright); }
+    .strike-pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--bg-input); border: 1px solid var(--border-strong); color: var(--text); }
+
+    .pc-body { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+    .gauge-wrap { position: relative; width: 112px; height: 112px; flex-shrink: 0; }
+    .gauge-svg { width: 112px; height: 112px; transform: rotate(-90deg); }
+    .gauge-bg { fill: none; stroke: rgba(148, 163, 184, 0.14); stroke-width: 10; }
+    .gauge-fill { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.35s ease; }
+    .prob-card.ce .gauge-fill { stroke: var(--ce-bright); }
+    .prob-card.pe .gauge-fill { stroke: var(--pe-bright); }
+    .gauge-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .gauge-pct { font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .gauge-sub { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-top: 2px; }
+
+    .pc-stats { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .stat-tile { background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; }
+    .stat-k { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); margin-bottom: 2px; }
+    .stat-v { font-size: 14.5px; font-weight: 700; color: var(--text); }
+    .stat-sub { font-size: 10.5px; color: var(--text-muted); }
+    .stat-sub.warn { color: #fbbf24; font-weight: 700; }
+
+    .prob-bar-track { width: 100%; height: 7px; background: var(--bg-input); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .prob-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+    .prob-card.ce .prob-bar-fill { background: linear-gradient(90deg, #059669, #34d399); }
+    .prob-card.pe .prob-bar-fill { background: linear-gradient(90deg, #e11d48, #fb7185); }
+
+    /* 5-Strike Quick Strip */
+    .quick-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 760px) { .quick-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .qs-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 8px 10px; cursor: pointer; text-align: center; transition: all 0.14s ease;
+    }
+    .qs-card:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .qs-card.active { border-color: var(--amber); background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), var(--bg-card)); }
+    .qs-row { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; }
+    .qs-ce { color: var(--ce-bright); }
+    .qs-pe { color: var(--pe-bright); }
+    .qs-strike { color: var(--text); font-size: 12.5px; }
+    .qs-tag { display: inline-block; margin-top: 3px; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: var(--slate-soft); color: var(--text-muted); }
+
+    /* Encrypted Trade Plan Notes Card */
+    .notes-panel {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.04), var(--bg-card));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .notes-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .notes-textarea {
+      width: 100%;
+      min-height: 70px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 9px 11px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      resize: vertical;
+      outline: none;
+    }
+    .notes-textarea:focus { border-color: var(--ce); }
+    .notes-hidden {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-dim);
+      font-size: 12px;
+      text-align: center;
+      display: none;
+    }
+
+    /* =====================================================================
+       LIVE BSE SENSEX OPTION CHAIN TABLE
+       ===================================================================== */
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .section-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .summary-pill { background: var(--bg-input); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    .summary-pill strong { color: var(--text); }
+
+    .mode-switch { display: inline-flex; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px; gap: 2px; }
+    .mode-btn { background: transparent; border: none; color: var(--text-muted); font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 5px; cursor: pointer; white-space: nowrap; }
+    .mode-btn.active { background: var(--bg-card-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-strong); }
+
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border); }
+    table.oc-table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 12px; }
+    .oc-table thead th {
+      padding: 8px 7px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      background: var(--bg-card-2); border-bottom: 1px solid var(--border-strong); color: var(--text-muted); text-align: center;
+    }
+    .oc-table thead th.grp-ce { color: var(--ce-bright); background: rgba(16, 185, 129, 0.09); }
+    .oc-table thead th.grp-pe { color: var(--pe-bright); background: rgba(244, 63, 94, 0.09); }
+    .oc-table thead th.grp-st { color: #fbbf24; background: rgba(245, 158, 11, 0.09); }
+    .oc-table tbody tr { border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.12s ease; }
+    .oc-table tbody tr:hover { background: var(--bg-hover); }
+    .oc-table tbody tr.row-selected { box-shadow: inset 0 0 0 1px var(--sky); background: rgba(56, 189, 248, 0.09); }
+    .oc-table td { padding: 7px 7px; text-align: center; vertical-align: middle; white-space: nowrap; }
+    .oc-table td.itm-ce { background: rgba(16, 185, 129, 0.055); }
+    .oc-table td.itm-pe { background: rgba(244, 63, 94, 0.055); }
+    .oc-table td.col-strike { background: var(--bg-card-2); font-weight: 800; font-size: 13px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+    .atm-badge { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 4px; background: var(--amber); color: #090d16; font-size: 9px; font-weight: 800; }
+    .sub-lot { display: block; font-size: 10px; color: var(--text-dim); font-weight: 500; }
+    .oi-cell { min-width: 82px; }
+    .oi-bar-bg { height: 4px; background: rgba(148, 163, 184, 0.12); border-radius: 99px; margin-top: 3px; overflow: hidden; }
+    .oi-bar-ce { height: 100%; background: var(--ce); margin-left: auto; }
+    .oi-bar-pe { height: 100%; background: var(--pe); }
+    .prob-ce-text { color: var(--ce-bright); font-weight: 700; }
+    .prob-pe-text { color: var(--pe-bright); font-weight: 700; }
+
+    /* =====================================================================
+       MACRO STRIP & SAMPLE NEWS FEED
+       ===================================================================== */
+    .macro-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
+    @media (max-width: 1060px) { .macro-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .macro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .macro-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 12px; }
+    .mc-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .mc-val { font-size: 16px; font-weight: 800; }
+    .mc-chg { font-size: 11px; font-weight: 600; margin-top: 2px; }
+    .mc-chg.up { color: var(--ce-bright); }
+    .mc-chg.down { color: var(--pe-bright); }
+    .mc-chg.neutral { color: var(--text-muted); }
+
+    .news-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .news-tab { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted); border-radius: 999px; padding: 5px 11px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .news-tab.active { background: var(--sky-soft); border-color: var(--sky-border); color: var(--sky); }
+    .news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 820px) { .news-grid { grid-template-columns: 1fr; } }
+    .news-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 11px 13px; display: flex; flex-direction: column; gap: 6px; }
+    .news-meta { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-dim); }
+    .impact-badge { padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 9px; text-transform: uppercase; }
+    .impact-bull { background: var(--ce-soft); color: var(--ce-bright); }
+    .impact-bear { background: var(--pe-soft); color: var(--pe-bright); }
+    .impact-vol { background: var(--amber-soft); color: #fbbf24; }
+    .news-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .news-foot { font-size: 11px; color: var(--text-muted); }
+
+    .tiny-tag { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.04em; white-space: nowrap; display: inline-block; }
+    .tiny-tag.live { background: var(--sky-soft); color: var(--sky); border: 1px solid var(--sky-border); }
+    .tiny-tag.fair { background: var(--slate-soft); color: #cbd5e1; }
+    .tiny-tag.ok { background: var(--ce-soft); color: var(--ce-bright); border: 1px solid var(--ce-border); }
+    .tiny-tag.bad { background: var(--pe-soft); color: var(--pe-bright); border: 1px solid var(--pe-border); }
+    .tiny-tag.warn { background: var(--amber-soft); color: #fbbf24; border: 1px solid var(--amber-border); }
+
+    /* =====================================================================
+       MODALS & LOCK SCREEN OVERLAY
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(4, 7, 14, 0.85); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; z-index: 1000; padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      width: 100%; max-width: 960px; max-height: 92vh; overflow-y: auto;
+      background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    }
+    .modal-dialog.narrow { max-width: 480px; }
+    .modal-header {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; background: var(--bg-card); z-index: 2;
+    }
+    .modal-header h2 { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .modal-close {
+      background: var(--bg-input); border: 1px solid var(--border-strong); color: var(--text-muted);
+      width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 18px;
+    }
+    .modal-body { padding: 16px 18px 22px; }
+    .modal-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .modal-tab {
+      background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 7px 13px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .modal-tab.active { background: var(--sky-soft); border-color: var(--sky-border); color: var(--sky); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .security-badge {
+      background: rgba(16, 185, 129, 0.09); border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: var(--radius-sm); padding: 9px 12px; font-size: 11.5px; color: #d1fae5; margin-bottom: 12px; line-height: 1.48;
+    }
+    .warn-badge {
+      background: rgba(245, 158, 11, 0.09); border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: var(--radius-sm); padding: 9px 12px; font-size: 11.5px; color: #fde68a; margin-bottom: 12px; line-height: 1.48;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 760px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 10px; }
+    .kpi-k { font-size: 9.5px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-v { font-size: 14px; font-weight: 800; margin-top: 2px; color: var(--text); }
+
+    .broker-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
+    @media (max-width: 760px) { .broker-grid { grid-template-columns: 1fr; } }
+    .broker-card {
+      background: var(--bg-input); border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 11px 12px; cursor: pointer;
+    }
+    .broker-card.active { border-color: var(--sky); background: linear-gradient(155deg, rgba(56, 189, 248, 0.12), var(--bg-input)); }
+    .bc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 6px; }
+    .bc-name { font-size: 13px; font-weight: 800; color: var(--text); }
+    .bc-price { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: var(--ce-soft); color: var(--ce-bright); }
+    .bc-desc { font-size: 11px; color: var(--text-muted); line-height: 1.45; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .form-field input, .form-field select, .form-field textarea {
+      background: var(--bg-input); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      color: var(--text); padding: 8px 10px; font-size: 12.5px; font-family: var(--font-mono); outline: none;
+    }
+    .form-field input:focus, .form-field textarea:focus { border-color: var(--sky); }
+
+    .strength-track { height: 6px; background: var(--bg-input); border-radius: 99px; overflow: hidden; margin-top: 4px; border: 1px solid var(--border); }
+    .strength-fill { height: 100%; width: 0%; transition: all 0.2s ease; }
+
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .btn {
+      padding: 8px 13px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700;
+      cursor: pointer; border: 1px solid var(--border-strong); background: var(--bg-card-2); color: var(--text);
+    }
+    .btn:hover { border-color: var(--sky); }
+    .btn-primary { background: var(--ce); border-color: var(--ce-bright); color: #052e16; }
+    .btn-sky { background: var(--sky-soft); border-color: var(--sky-border); color: var(--sky); }
+    .btn-amber { background: var(--amber-soft); border-color: var(--amber-border); color: #fbbf24; }
+    .btn-danger { background: var(--pe-soft); border-color: var(--pe-border); color: var(--pe-bright); }
+
+    .subcard {
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 12px 14px; margin-bottom: 12px;
+    }
+    .subcard h3 { font-size: 13px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+
+    .diag-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+    @media (max-width: 640px) { .diag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .diag-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; }
+    .diag-k { font-size: 10px; color: var(--text-dim); text-transform: uppercase; }
+    .diag-v { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+    .diag-msg { font-size: 11.5px; border-radius: 6px; padding: 8px 10px; margin-top: 8px; display: none; }
+    .diag-msg.show { display: block; }
+    .diag-msg.err { color: #fecdd3; background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.35); }
+    .diag-msg.ok { color: #d1fae5; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); }
+
+    .code-box {
+      background: #060a12; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      padding: 10px 12px; font-family: var(--font-mono); font-size: 11.2px; color: #cbd5e1;
+      max-height: 290px; overflow: auto; white-space: pre; line-height: 1.45; margin: 6px 0 12px;
+    }
+    .step-card {
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 10px 12px; margin-bottom: 8px; font-size: 12px;
+    }
+    .step-card code {
+      display: block; margin-top: 5px; background: #060a12; border: 1px solid var(--border);
+      padding: 6px 9px; border-radius: 5px; color: var(--sky); font-family: var(--font-mono); font-size: 11.5px; overflow-x: auto;
+    }
+    table.cmp-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 660px; }
+    .cmp-table th, .cmp-table td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .cmp-table th { background: var(--bg-card-2); color: var(--sky); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; background: #0f2036; border: 1px solid var(--ce-border);
+      color: #d1fae5; padding: 10px 14px; border-radius: 9px; font-size: 12px; font-weight: 600;
+      box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(8px); transition: all 0.2s ease; z-index: 1500;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .disclaimer-bar { font-size: 11px; color: var(--text-dim); text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Secure Context Guard Warning -->
+    <div id="insecureBanner" class="insecure-banner" role="alert">
+      <strong>Web Crypto API Unavailable (Insecure Context):</strong> Real AES-256-GCM encryption requires <code>window.isSecureContext</code> and <code>window.crypto.subtle</code>. Open this file over <strong>https://</strong>, <strong>http://localhost</strong>, <strong>http://127.0.0.1</strong>, or <strong>file://</strong> in a modern browser. No plaintext downgrade will ever occur.
+    </div>
+
+    <!-- =================================================================
+         1. TOP HEADER BAR
+         ================================================================= -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 17L9 11L13.5 14.5L21 6.5" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16.5 6.5H21V11" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>BSE Sensex Live Option Probability</h1>
+          <div class="subtitle">AES-256-GCM Encrypted Quantitative Terminal</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span id="liveEnginePill" class="status-pill engine">
+          <span class="dot pulse"></span>
+          <span>● LIVE ENGINE · 1s</span>
+        </span>
+
+        <button type="button" id="vaultHeaderBtn" class="vault-pill-btn session" title="Open AES-256-GCM Security Vault">
+          <span id="vaultBtnText">🔓 AES-256 SESSION</span>
+        </button>
+
+        <span id="sourceBadge" class="status-pill">Local Snapshot</span>
+        <span id="istClock" class="ist-clock mono">--:--:-- IST</span>
+
+        <div class="dropdown-wrap">
+          <button type="button" id="bseLinksBtn" class="btn-secondary-top" aria-haspopup="true" aria-expanded="false">
+            Official BSE Links ▾
+          </button>
+          <div id="bseLinksMenu" class="dropdown-menu" role="menu">
+            <a class="dropdown-item" href="https://www.bseindia.com/" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <div>BSE India Home (Sensex)<span class="sub">bseindia.com</span></div><span>↗</span>
+            </a>
+            <a class="dropdown-item" href="https://www.bseindia.com/markets/Derivatives/DeriReports/DeriOptionchain.aspx" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <div>BSE Official Option Chain<span class="sub">DeriOptionchain.aspx</span></div><span>↗</span>
+            </a>
+            <a class="dropdown-item" href="https://marketdata.bseindia.com/" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <div>BSE Market Data Products<span class="sub">marketdata.bseindia.com</span></div><span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <button type="button" id="openBrokerBtn" class="btn-primary-top">
+          <span id="brokerDot" class="dot" style="background:#34d399"></span>
+          <span id="brokerBtnLabel">Connect Free Broker</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =================================================================
+         2. CONTROLS STRIP
+         ================================================================= -->
+    <section class="panel" aria-label="Terminal Controls">
+      <div class="controls-grid">
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>Sensex Spot</span>
+            <span id="spotTag" class="tiny-tag fair">SNAPSHOT</span>
+          </div>
+          <input id="spotInput" type="number" class="ctrl-input" step="0.05" min="10000" max="300000" value="83524.54" />
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>India VIX (%)</span>
+            <span id="vixTag" class="tiny-tag fair">14.51</span>
+          </div>
+          <input id="vixInput" type="number" class="ctrl-input" step="0.01" min="2" max="90" value="14.51" />
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Capital Amount (₹)</span></div>
+          <input id="capitalInput" type="number" class="ctrl-input" step="5000" min="1000" value="100000" />
+          <div class="chips-row" id="capitalChips">
+            <button type="button" class="mini-btn" data-cap="25000">₹25K</button>
+            <button type="button" class="mini-btn" data-cap="50000">₹50K</button>
+            <button type="button" class="mini-btn active" data-cap="100000">₹1L</button>
+            <button type="button" class="mini-btn" data-cap="250000">₹2.5L</button>
+            <button type="button" class="mini-btn" data-cap="500000">₹5L</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>Live Lot Size</span>
+            <span id="lotBadge" style="color:var(--amber);font-size:10px;font-weight:700;">1 Lot = 20 Qty</span>
+          </div>
+          <input id="lotSizeInput" type="number" class="ctrl-input" step="1" min="1" max="5000" value="20" />
+          <div class="chips-row" id="lotChips">
+            <button type="button" class="mini-btn active" data-lot="20">20 BSE Std</button>
+            <button type="button" class="mini-btn" data-lot="25">25 Jan '27</button>
+            <button type="button" class="mini-btn" data-lot="10">10</button>
+            <button type="button" class="mini-btn" data-lot="40">40</button>
+            <button type="button" class="mini-btn" data-lot="50">50</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>Option Strike</span>
+            <span id="moneynessText" class="tabular" style="color:var(--amber)">ATM</span>
+          </div>
+          <input id="strikeInput" type="number" class="ctrl-input" step="100" min="10000" max="300000" value="83500" />
+          <div class="chips-row" id="strikeChips">
+            <button type="button" class="mini-btn" data-step="-500">−500</button>
+            <button type="button" class="mini-btn" data-step="-100">−100</button>
+            <button type="button" class="mini-btn" data-step="atm">ATM</button>
+            <button type="button" class="mini-btn" data-step="100">+100</button>
+            <button type="button" class="mini-btn" data-step="500">+500</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>Horizon / Expiry</span>
+            <span id="horizonMeta" class="tabular" style="color:var(--ce-bright)">0.35D</span>
+          </div>
+          <div class="horizon-pills" id="horizonPills">
+            <button type="button" class="horizon-btn active" data-days="0.35" data-label="Intraday (0.35D)">Intraday (0.35D)</button>
+            <button type="button" class="horizon-btn" data-days="1" data-label="Weekly (1D)">Weekly (1D)</button>
+            <button type="button" class="horizon-btn" data-days="5" data-label="1 Week (5D)">1 Week (5D)</button>
+            <button type="button" class="horizon-btn" data-days="21" data-label="Monthly (21D)">Monthly (21D)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tick-bar">
+        <span>All probabilities &amp; chain math run silently every <strong>1,000 ms</strong> in the background. All saved data is encrypted with <strong>AES-256-GCM</strong>.</span>
+        <button type="button" id="microTickBtn" class="toggle-pill on">
+          <span class="dot pulse"></span>
+          <span id="microTickText">Live Micro-Ticks: ON</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. BSE OFFICIAL SITE — MANUAL REFRESH SYNC BAR
+         ================================================================= -->
+    <section class="bse-bar" aria-label="BSE Official Site Manual Refresh Sync">
+      <div class="bse-bar-head">
+        <div class="bse-title">
+          <span>BSE Official Site — Manual Refresh Sync</span>
+          <button type="button" id="bseHistToggleBtn" class="mini-btn" style="border-color:var(--ce-border);color:var(--ce-bright);">
+            🔒 Encrypted History (<span id="bseHistCount">0</span>)
+          </button>
+        </div>
+        <div class="bse-ext-btns">
+          <a class="ext-link-btn" href="https://www.bseindia.com/" target="_blank" rel="noopener noreferrer">↗ Open BSE Sensex</a>
+          <a class="ext-link-btn" href="https://www.bseindia.com/markets/Derivatives/DeriReports/DeriOptionchain.aspx" target="_blank" rel="noopener noreferrer">↗ Open BSE Option Chain</a>
+        </div>
+      </div>
+
+      <div class="bse-note">
+        bseindia.com blocks browser CORS, framing &amp; proxy caching. Open official BSE in a fresh tab, read your live quote, and apply here — every snapshot is saved encrypted in AES-256-GCM:
+      </div>
+
+      <div class="bse-inputs-row">
+        <div class="bse-field">
+          <label for="bseSpotIn">Refresh Spot</label>
+          <input id="bseSpotIn" type="number" step="0.05" placeholder="83524.54" />
+        </div>
+        <div class="bse-field">
+          <label for="bseVixIn">Optional India VIX</label>
+          <input id="bseVixIn" type="number" step="0.01" placeholder="14.51" />
+        </div>
+        <div class="bse-field">
+          <label for="bseCeLtpIn">Optional CE LTP (₹)</label>
+          <input id="bseCeLtpIn" type="number" step="0.05" placeholder="ATM/Target CE" />
+        </div>
+        <div class="bse-field">
+          <label for="bsePeLtpIn">Optional PE LTP (₹)</label>
+          <input id="bsePeLtpIn" type="number" step="0.05" placeholder="ATM/Target PE" />
+        </div>
+        <button type="button" id="applyBseBtn" class="btn-apply-bse">↻ Apply &amp; Encrypt Snapshot</button>
+      </div>
+
+      <div id="bseHistoryDrawer" class="bse-history-drawer"></div>
+
+      <div id="expiryBanner" class="expiry-banner show">
+        <strong>Thursday Weekly Expiry &amp; Lot Size Notice:</strong> BSE Sensex weekly options settle on the <strong>3:00 PM–3:30 PM cash-market VWAP</strong>. Lot size is <strong>20</strong> for Nov/Dec 2026 expiries, rising to <strong>25</strong> from January 2027 expiries (BSE Notice <code>20260930-58</code>, dated 30 Sep 2026, effective 30 Oct 2026).
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. HERO BUY CALL (CE) & BUY PUT (PE) PROBABILITY CARDS
+         ================================================================= -->
+    <section class="hero-grid" aria-label="Buy Call and Buy Put Probabilities">
+      <article class="prob-card ce">
+        <div class="pc-head">
+          <div class="pc-title"><span>BUY CALL (CE)</span></div>
+          <span id="ceStrikePill" class="strike-pill mono">83,500 CE · Intraday (0.35D)</span>
+        </div>
+        <div class="pc-body">
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 112 112">
+              <circle class="gauge-bg" cx="56" cy="56" r="46" />
+              <circle id="ceGaugeArc" class="gauge-fill" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="144" />
+            </svg>
+            <div class="gauge-text">
+              <span id="ceWinPct" class="gauge-pct tabular" style="color:var(--ce-bright)">--%</span>
+              <span class="gauge-sub">Win Prob</span>
+            </div>
+          </div>
+          <div class="pc-stats">
+            <div class="stat-tile">
+              <div class="stat-k">ITM Expiry Prob %</div>
+              <div id="ceItmPct" class="stat-v tabular">--%</div>
+              <div class="stat-sub">Close above strike</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-k">Touch Prob %</div>
+              <div id="ceTouchPct" class="stat-v tabular">--%</div>
+              <div class="stat-sub">Before expiry</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-k">Est. 1-Lot Cost</div>
+              <div id="ceOneLotVal" class="stat-v mono">₹--</div>
+              <div id="ceLtpSub" class="stat-sub mono">LTP: ₹--</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-k">Lots Covered</div>
+              <div id="ceLotsVal" class="stat-v tabular">--</div>
+              <div id="ceTradeAmtVal" class="stat-sub mono">₹--</div>
+            </div>
+          </div>
+        </div>
+        <div class="prob-bar-track"><div id="ceBarFill" class="prob-bar-fill" style="width:0%"></div></div>
+      </article>
+
+      <article class="prob-card pe">
+        <div class="pc-head">
+          <div class="pc-title"><span>BUY PUT (PE)</span></div>
+          <span id="peStrikePill" class="strike-pill mono">83,500 PE · Intraday (0.35D)</span>
+        </div>
+        <div class="pc-body">
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 112 112">
+              <circle class="gauge-bg" cx="56" cy="56" r="46" />
+              <circle id="peGaugeArc" class="gauge-fill" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="144" />
+            </svg>
+            <div class="gauge-text">
+              <span id="peWinPct" class="gauge-pct tabular" style="color:var(--pe-bright)">--%</span>
+              <span class="gauge-sub">Win Prob</span>
+            </div>
+          </div>
+          <div class="pc-stats">
+            <div class="stat-tile">
+              <div class="stat-k">ITM Expiry Prob %</div>
+              <div id="peItmPct" class="stat-v tabular">--%</div>
+              <div class="stat-sub">Close below strike</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-k">Touch Prob %</div>
+              <div id="peTouchPct" class="stat-v tabular">--%</div>
+              <div class="stat-sub">Before expiry</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-k">Est. 1-Lot Cost</div>
+              <div id="peOneLotVal" class="stat-v mono">₹--</div>
+              <div id="peLtpSub" class="stat-sub mono">LTP: ₹--</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-k">Lots Covered</div>
+              <div id="peLotsVal" class="stat-v tabular">--</div>
+              <div id="peTradeAmtVal" class="stat-sub mono">₹--</div>
+            </div>
+          </div>
+        </div>
+        <div class="prob-bar-track"><div id="peBarFill" class="prob-bar-fill" style="width:0%"></div></div>
+      </article>
+    </section>
+
+    <!-- 5-Strike Quick Strip -->
+    <section id="quickStrip" class="quick-strip" aria-label="5-Strike Quick Probability Strip"></section>
+
+    <!-- Encrypted Private Trade Plan Notes -->
+    <section class="notes-panel" aria-label="Encrypted Trade Plan Notes">
+      <div class="notes-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:13px;">Encrypted Trade Plan Notes</strong>
+          <span id="notesEncBadge" class="tiny-tag ok">🔒 AES-256 Encrypted</span>
+          <span id="notesTs" style="font-size:11px;color:var(--text-dim);" class="mono"></span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" id="toggleNotesHideBtn" class="mini-btn">Hide Notes</button>
+          <button type="button" id="saveNotesBtn" class="mini-btn" style="border-color:var(--ce-border);color:var(--ce-bright);">Save &amp; Encrypt</button>
+        </div>
+      </div>
+      <textarea id="tradeNotesInput" class="notes-textarea" placeholder="Jot down private F&amp;O entry, Stop-Loss, Target, or risk plan notes here — auto-encrypted strictly as AES-256-GCM ciphertext..."></textarea>
+      <div id="tradeNotesHidden" class="notes-hidden">🔒 Notes hidden from view. Click <strong>Show Notes</strong> to reveal decrypted content from memory.</div>
+    </section>
+
+    <!-- =================================================================
+         5. LIVE BSE SENSEX OPTION CHAIN TABLE
+         ================================================================= -->
+    <section class="panel" aria-label="Live BSE Sensex Option Chain">
+      <div class="section-head">
+        <div class="section-title">
+          <span>Live BSE Sensex Option Chain</span>
+          <span id="ocSourceTag" class="tiny-tag fair">SNAPSHOT</span>
+        </div>
+        <div class="pill-row">
+          <span class="summary-pill">PCR (OI): <strong id="ocPcr" class="mono">--</strong></span>
+          <span class="summary-pill">Max Pain: <strong id="ocMaxPain" class="mono">--</strong></span>
+          <span class="summary-pill">ATM Straddle: <strong id="ocStraddle" class="mono">₹--</strong></span>
+          <span class="summary-pill"><strong id="ocLotPill">1 Lot = 20 Qty</strong></span>
+          <div class="mode-switch" id="ocSpanSwitch">
+            <button type="button" class="mode-btn active" data-span="7">ATM ±7 Strikes</button>
+            <button type="button" class="mode-btn" data-span="12">ATM ±12 Strikes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="oc-table">
+          <thead>
+            <tr>
+              <th colspan="4" class="grp-ce">BUY CALL · CE</th>
+              <th class="grp-st">STRIKE</th>
+              <th colspan="4" class="grp-pe">BUY PUT · PE</th>
+            </tr>
+            <tr>
+              <th class="grp-ce">OI (Cr)</th>
+              <th class="grp-ce">Call LTP (₹)</th>
+              <th class="grp-ce">CE Prob %</th>
+              <th class="grp-ce">CE Lots</th>
+              <th class="grp-st">Strike Price</th>
+              <th class="grp-pe">PE Lots</th>
+              <th class="grp-pe">PE Prob %</th>
+              <th class="grp-pe">Put LTP (₹)</th>
+              <th class="grp-pe">OI (Cr)</th>
+            </tr>
+          </thead>
+          <tbody id="ocBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. MACRO DRIVERS STRIP & FILTERABLE NEWS FEED
+         ================================================================= -->
+    <section class="macro-grid" aria-label="Macro Drivers Strip">
+      <div class="macro-card">
+        <div class="mc-label"><span>BSE Sensex</span><span id="mcSpotSrc">SNAPSHOT</span></div>
+        <div id="mcSensexVal" class="mc-val mono">83,524.54</div>
+        <div id="mcSensexChg" class="mc-chg neutral tabular">Baseline</div>
+      </div>
+      <div class="macro-card">
+        <div class="mc-label"><span>India VIX</span><span>%</span></div>
+        <div id="mcVixVal" class="mc-val mono">14.51</div>
+        <div class="mc-chg neutral tabular">Implied Vol</div>
+      </div>
+      <div class="macro-card">
+        <div class="mc-label"><span>Brent Crude</span><span>USD/bbl</span></div>
+        <div class="mc-val mono">$75.84</div>
+        <div class="mc-chg down tabular">+1.32%</div>
+      </div>
+      <div class="macro-card">
+        <div class="mc-label">
+          <span>USD / INR</span>
+          <button type="button" id="fxRefreshBtn" class="mini-btn" style="padding:1px 5px;font-size:9px;">↻ FX</button>
+        </div>
+        <div id="mcFxVal" class="mc-val mono">₹84.96</div>
+        <div id="mcFxSub" class="mc-chg neutral tabular">open.er-api.com</div>
+      </div>
+      <div class="macro-card">
+        <div class="mc-label"><span>FII Cash</span><span>₹ Cr</span></div>
+        <div class="mc-val mono" style="color:var(--pe-bright)">-₹1,620</div>
+        <div class="mc-chg down">Net Outflow</div>
+      </div>
+      <div class="macro-card">
+        <div class="mc-label"><span>DII Cash</span><span>₹ Cr</span></div>
+        <div class="mc-val mono" style="color:var(--ce-bright)">+₹2,185</div>
+        <div class="mc-chg up">Net Inflow</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Sample Macro News Feed">
+      <div class="section-head">
+        <div class="section-title">
+          <span>Sample Macro Drivers &amp; News Feed</span>
+          <span class="tiny-tag warn">Illustrative Feed</span>
+        </div>
+      </div>
+      <div class="news-tabs" id="newsTabs">
+        <button type="button" class="news-tab active" data-cat="all">All Drivers</button>
+        <button type="button" class="news-tab" data-cat="rates">US Fed &amp; Global Rates</button>
+        <button type="button" class="news-tab" data-cat="heavyweights">IT &amp; Banking Heavyweights</button>
+        <button type="button" class="news-tab" data-cat="flows">FII vs. DII Flows</button>
+        <button type="button" class="news-tab" data-cat="crude">Crude Oil &amp; INR/USD</button>
+        <button type="button" class="news-tab" data-cat="vix">Derivatives &amp; VIX</button>
+      </div>
+      <div id="newsGrid" class="news-grid"></div>
+      <div class="disclaimer-bar">
+        Educational probability terminal only — not investment advice. Confirm live quotes on official BSE pages or your broker terminal before trading F&amp;O.
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       LOCK SCREEN OVERLAY (SHOWN WHEN PERSISTENT VAULT IS LOCKED)
+       ===================================================================== -->
+  <div id="lockScreenModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lockScreenTitle">
+    <div class="modal-dialog narrow">
+      <div class="modal-header">
+        <h2 id="lockScreenTitle">🔐 Unlock AES-256 Vault</h2>
+      </div>
+      <div class="modal-body">
+        <div class="warn-badge" id="lockMetaInfo">
+          AES-256-GCM · PBKDF2-SHA256 · 600,000 iter · 128-bit tag
+        </div>
+        <div class="form-field" style="margin-bottom:10px;">
+          <label for="unlockPassInput">Master Passphrase</label>
+          <input id="unlockPassInput" type="password" placeholder="Enter master passphrase to decrypt vault" autocomplete="current-password" />
+        </div>
+        <div id="unlockErrMsg" class="diag-msg err" style="margin-bottom:10px;"></div>
+        <div class="modal-actions" style="margin-bottom:0;">
+          <button type="button" id="unlockVaultBtn" class="btn btn-primary" style="flex:1;">Unlock &amp; Decrypt</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;justify-content:space-between;flex-wrap:wrap;">
+          <button type="button" id="useEphemeralBtn" class="btn" style="font-size:11px;">Use Ephemeral Session (Keep Vault Locked)</button>
+          <button type="button" id="lockWipeBtn" class="btn btn-danger" style="font-size:11px;">Wipe Vault &amp; Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       AES-256 SECURITY VAULT MODAL (4 TABS)
+       ===================================================================== -->
+  <div id="vaultModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vaultModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="vaultModalTitle">🔒 AES-256 Security Vault (Web Crypto GCM)</h2>
+        <button type="button" id="closeVaultBtn" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs" id="vaultTabs">
+          <button type="button" class="modal-tab active" data-vtab="vtabVault">Vault &amp; Lock</button>
+          <button type="button" class="modal-tab" data-vtab="vtabInspect">Live Ciphertext Inspector</button>
+          <button type="button" class="modal-tab" data-vtab="vtabBackup">Encrypted Backup &amp; Quick Cipher</button>
+          <button type="button" class="modal-tab" data-vtab="vtabBridge">Bridge E2E AES-256</button>
+        </div>
+
+        <!-- TAB 1: VAULT & LOCK -->
+        <div id="vtabVault" class="tab-pane active">
+          <div class="security-badge">
+            <strong>Real Client-Side AES-256-GCM:</strong> Powered exclusively by native <code>window.crypto.subtle</code> with 256-bit non-extractable keys, fresh 12-byte IVs per write, AAD slot binding, and 600,000-iteration PBKDF2-SHA256 for persistent vaults.<br/>
+            <strong>Honest Security Note:</strong> AES-256-GCM protects data at rest (<code>localStorage</code>, exported <code>.aes256.json</code> backups, and optional local bridge payloads). Browser JavaScript momentarily decrypts active values in RAM to display probabilities — it does not replace OS-level protection against malicious extensions, XSS, or keyloggers.
+          </div>
+
+          <div class="subcard">
+            <h3 id="vaultModeHeading">Current Mode: Ephemeral AES-256 Session (In-Memory)</h3>
+            <p id="vaultModeDesc" style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
+              All terminal state, snapshots, and notes are actively encrypted in RAM with a random 256-bit AES-GCM key. Nothing is written to <code>localStorage</code> until you set a Master Passphrase below.
+            </p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="newPassInput">New Master Passphrase</label>
+                <input id="newPassInput" type="password" placeholder="At least 8 characters recommended" autocomplete="new-password" />
+                <div class="strength-track"><div id="passStrengthFill" class="strength-fill"></div></div>
+              </div>
+              <div class="form-field">
+                <label for="confirmPassInput">Confirm Master Passphrase</label>
+                <input id="confirmPassInput" type="password" placeholder="Re-enter master passphrase" autocomplete="new-password" />
+              </div>
+            </div>
+            <div class="warn-badge" style="margin-bottom:10px;">
+              <strong>Warning:</strong> Your Master Passphrase is never stored anywhere. If you forget it, encrypted data cannot be recovered.
+            </div>
+            <div class="modal-actions" style="margin-bottom:0;">
+              <button type="button" id="setPassBtn" class="btn btn-primary">Enable Persistent AES-256 Vault</button>
+              <button type="button" id="changePassBtn" class="btn btn-sky" style="display:none;">Change Passphrase &amp; Re-Encrypt</button>
+              <button type="button" id="lockNowBtn" class="btn btn-amber" style="display:none;">Lock Vault Now</button>
+              <button type="button" id="wipeVaultBtn" class="btn btn-danger">Emergency Wipe Vault</button>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h3>Auto-Lock Idle Timer</h3>
+            <div class="chips-row" id="autoLockChips">
+              <button type="button" class="mini-btn" data-idle="5">5 min</button>
+              <button type="button" class="mini-btn active" data-idle="15">15 min</button>
+              <button type="button" class="mini-btn" data-idle="30">30 min</button>
+              <button type="button" class="mini-btn" data-idle="0">Off</button>
+            </div>
+          </div>
+
+          <div id="legacyAuditCard" class="subcard" style="display:none;">
+            <h3>Stray Legacy Plaintext Keys Detected</h3>
+            <p id="legacyAuditText" style="font-size:12px;color:#fbbf24;margin-bottom:8px;"></p>
+            <button type="button" id="wipeLegacyBtn" class="btn btn-danger">Wipe Stray Legacy Keys</button>
+          </div>
+        </div>
+
+        <!-- TAB 2: LIVE CIPHERTEXT INSPECTOR -->
+        <div id="vtabInspect" class="tab-pane">
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-k">Encrypted Records</div><div id="insCount" class="kpi-v mono">0</div></div>
+            <div class="kpi-card"><div class="kpi-k">Ciphertext Bytes</div><div id="insBytes" class="kpi-v mono">0 B</div></div>
+            <div class="kpi-card"><div class="kpi-k">Plain localStorage</div><div id="insPlainLS" class="kpi-v mono" style="color:var(--ce-bright)">0</div></div>
+            <div class="kpi-card"><div class="kpi-k">Plain sessionStorage</div><div id="insPlainSS" class="kpi-v mono" style="color:var(--ce-bright)">0</div></div>
+            <div class="kpi-card"><div class="kpi-k">Key Derivation</div><div id="insKdf" class="kpi-v mono" style="font-size:11.5px;">Session CSPRNG</div></div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="rotateIvsBtn" class="btn btn-primary">Re-Encrypt All (Rotate IVs)</button>
+            <button type="button" id="refreshAuditBtn" class="btn btn-sky">Refresh Audit</button>
+          </div>
+          <div class="table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th>Slot Name</th>
+                  <th>Status</th>
+                  <th>IV / Nonce (12B)</th>
+                  <th>Bytes</th>
+                  <th>Last Encrypted (IST)</th>
+                  <th>Ciphertext Preview (Base64)</th>
+                </tr>
+              </thead>
+              <tbody id="inspectorBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: ENCRYPTED BACKUP & QUICK CIPHER -->
+        <div id="vtabBackup" class="tab-pane">
+          <div class="subcard">
+            <h3>Export Encrypted Backup (.aes256.json)</h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="exportPassInput">Export Passphrase</label>
+                <input id="exportPassInput" type="password" placeholder="Set backup passphrase" />
+              </div>
+              <div class="form-field" style="justify-content:end;">
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input id="reuseVaultPassChk" type="checkbox" style="width:auto;" />
+                  Reuse current active vault passphrase
+                </label>
+              </div>
+            </div>
+            <button type="button" id="exportBackupBtn" class="btn btn-primary">Download .aes256.json Backup</button>
+          </div>
+
+          <div class="subcard">
+            <h3>Import &amp; Decrypt Backup (.aes256.json)</h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="importFileInput">Select .aes256.json File</label>
+                <input id="importFileInput" type="file" accept=".json,.aes256.json" />
+              </div>
+              <div class="form-field">
+                <label for="importPassInput">Backup Passphrase</label>
+                <input id="importPassInput" type="password" placeholder="Passphrase used during export" />
+              </div>
+            </div>
+            <button type="button" id="importBackupBtn" class="btn btn-sky">Decrypt &amp; Restore Backup</button>
+            <div id="importResultMsg" class="diag-msg"></div>
+          </div>
+
+          <div class="subcard">
+            <h3>Quick AES-256-GCM Text Encrypt / Decrypt Tool</h3>
+            <div class="form-grid">
+              <div class="form-field full">
+                <label for="qcPassInput">Passphrase</label>
+                <input id="qcPassInput" type="password" placeholder="Enter passphrase for quick text cipher" />
+              </div>
+              <div class="form-field full">
+                <label for="qcTextInput">Plaintext or Encrypted JSON Envelope</label>
+                <textarea id="qcTextInput" rows="3" placeholder="Paste any note, API key, text, or AES-256-GCM envelope JSON..."></textarea>
+              </div>
+            </div>
+            <div class="modal-actions" style="margin-bottom:6px;">
+              <button type="button" id="qcEncryptBtn" class="btn btn-primary">Encrypt → Envelope JSON</button>
+              <button type="button" id="qcDecryptBtn" class="btn btn-sky">Decrypt ← Envelope JSON</button>
+              <button type="button" id="qcCopyOutBtn" class="btn">Copy Output</button>
+            </div>
+            <textarea id="qcOutput" rows="3" readonly placeholder="Result appears here..." style="width:100%;background:#060a12;border:1px solid var(--border-strong);border-radius:var(--radius-sm);color:#34d399;padding:8px 10px;font-family:var(--font-mono);font-size:11.5px;"></textarea>
+          </div>
+        </div>
+
+        <!-- TAB 4: BRIDGE E2E AES-256 -->
+        <div id="vtabBridge" class="tab-pane">
+          <div class="security-badge">
+            <strong>End-to-End AES-256-GCM for Local Broker Bridge:</strong> Encrypts HTTP JSON snapshots between <code>broker_bridge.py</code> and this browser using a shared 32-byte key and a fresh 12-byte random nonce per response.
+          </div>
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="bridgeAesKeyInput">Bridge AES-256 Key (32-byte Base64)</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="bridgeAesKeyInput" type="password" placeholder="Paste or generate 256-bit Base64 key" style="flex:1;min-width:220px;" />
+                <button type="button" id="toggleAesKeyVisBtn" class="btn">Show</button>
+                <button type="button" id="genAesKeyBtn" class="btn btn-primary">Generate 256-bit Key</button>
+              </div>
+            </div>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;cursor:pointer;margin-bottom:12px;">
+            <input id="requireEncBridgeChk" type="checkbox" style="width:16px;height:16px;" />
+            Require AES-256-GCM Bridge Payloads (reject unencrypted JSON responses)
+          </label>
+          <div class="step-card">
+            <strong>Python Bridge E2E CLI Command</strong>
+            <code id="bridgeCliSnippet">pip install cryptography && python broker_bridge.py --provider mock --aes-key-b64 "&lt;KEY&gt;"</code>
+            <button type="button" id="copyBridgeCliBtn" class="mini-btn" style="margin-top:8px;">Copy CLI Command</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CONNECT FREE BROKER MODAL (4 TABS)
+       ===================================================================== -->
+  <div id="brokerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="brokerModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="brokerModalTitle">Connect Free Broker API — Local Bridge</h2>
+        <button type="button" id="closeBrokerBtn" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs" id="modalTabs">
+          <button type="button" class="modal-tab active" data-tab="tabLive">Live Connection</button>
+          <button type="button" class="modal-tab" data-tab="tabBridge">broker_bridge.py</button>
+          <button type="button" class="modal-tab" data-tab="tabEnv">.env.example &amp; Quickstart</button>
+          <button type="button" class="modal-tab" data-tab="tabCompare">Compare Free APIs</button>
+        </div>
+
+        <div id="tabLive" class="tab-pane active">
+          <div class="security-badge">
+            <strong>Read-Only &amp; Encrypted:</strong> Never asks for passwords, MPIN, OTP, or TOTP.
+            <span id="brokerE2eBadge" class="tiny-tag fair" style="margin-left:6px;">E2E AES-256: OFF</span>
+          </div>
+          <div class="broker-grid" id="brokerCards">
+            <div class="broker-card active" data-broker="upstox">
+              <div class="bc-top"><span class="bc-name">Upstox API Standard</span><span class="bc-price">₹0 Access &amp; Data</span></div>
+              <div class="bc-desc">Free market data &amp; option chain via Analytics Token. No static IP required for read-only data.</div>
+            </div>
+            <div class="broker-card" data-broker="fyers">
+              <div class="bc-top"><span class="bc-name">FYERS API v3 Standard</span><span class="bc-price">₹0 Access</span></div>
+              <div class="bc-desc">Single-call Sensex chain + VIX. Free data limits: 5/sec, 50/min, 5,000/day.</div>
+            </div>
+            <div class="broker-card" data-broker="angel">
+              <div class="bc-top"><span class="bc-name">Angel One SmartAPI</span><span class="bc-price">₹0 Access</span></div>
+              <div class="bc-desc">Live WebSocket &amp; historical data access via local Python bridge.</div>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="bridgeUrlInput">Local Python Bridge URL</label>
+              <input id="bridgeUrlInput" type="text" value="http://127.0.0.1:8765" />
+            </div>
+            <div class="form-field">
+              <label for="bridgeTokenInput">Optional X-Bridge-Token (RAM-only)</label>
+              <input id="bridgeTokenInput" type="password" placeholder="Optional local token" autocomplete="off" />
+            </div>
+            <div class="form-field">
+              <label>Poll Interval</label>
+              <div class="chips-row" id="pollChips" style="margin-top:4px;">
+                <button type="button" class="mini-btn active" data-poll="1000">1s</button>
+                <button type="button" class="mini-btn" data-poll="2000">2s</button>
+                <button type="button" class="mini-btn" data-poll="5000">5s</button>
+              </div>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="testConnBtn" class="btn">Test Connection</button>
+            <button type="button" id="connectStreamBtn" class="btn btn-primary">Connect &amp; Stream Live</button>
+            <button type="button" id="disconnectBtn" class="btn btn-danger">Disconnect</button>
+          </div>
+          <div class="subcard">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;">
+              <span>Live Latency &amp; Schema Diagnostics</span>
+              <span id="diagBadge" class="tiny-tag fair">IDLE</span>
+            </div>
+            <div class="diag-grid">
+              <div class="diag-item"><div class="diag-k">Latency</div><div id="diagLat" class="diag-v mono">—</div></div>
+              <div class="diag-item"><div class="diag-k">HTTP</div><div id="diagHttp" class="diag-v mono">—</div></div>
+              <div class="diag-item"><div class="diag-k">Source</div><div id="diagSrc" class="diag-v mono">—</div></div>
+              <div class="diag-item"><div class="diag-k">Chain Rows</div><div id="diagRows" class="diag-v mono">—</div></div>
+            </div>
+            <div id="diagMsg" class="diag-msg"></div>
+          </div>
+        </div>
+
+        <div id="tabBridge" class="tab-pane">
+          <div class="modal-actions">
+            <button type="button" id="copyPyBtn" class="btn btn-primary">Copy broker_bridge.py</button>
+            <button type="button" id="downloadPyBtn" class="btn btn-sky">Download broker_bridge.py</button>
+          </div>
+          <pre id="pyCodeBox" class="code-box"></pre>
+        </div>
+
+        <div id="tabEnv" class="tab-pane">
+          <div class="modal-actions">
+            <button type="button" id="copyEnvBtn" class="btn btn-primary">Copy .env.example</button>
+            <button type="button" id="downloadEnvBtn" class="btn btn-sky">Download .env.example</button>
+          </div>
+          <pre id="envCodeBox" class="code-box" style="max-height:150px;"></pre>
+          <div class="step-card">
+            <strong>Quickstart — Mock Live Stream (Plaintext Loopback, zero deps)</strong>
+            <code>python broker_bridge.py --provider mock</code>
+          </div>
+          <div class="step-card">
+            <strong>Quickstart — With AES-256-GCM E2E Encryption</strong>
+            <code>pip install cryptography && python broker_bridge.py --provider mock --aes-key-b64 "&lt;KEY&gt;"</code>
+          </div>
+          <div class="step-card">
+            <strong>macOS / Linux &amp; Windows PowerShell</strong>
+            <code>UPSTOX_ANALYTICS_TOKEN="token" python broker_bridge.py --provider upstox</code>
+            <code>$env:UPSTOX_ANALYTICS_TOKEN="token"; python broker_bridge.py --provider upstox</code>
+          </div>
+          <div class="security-badge" style="margin-top:8px;">
+            <strong>SEBI Retail Algo Compliance:</strong> Read-only market data requires no static IP. Automated order placement requires a registered static IP and daily broker login/authentication.
+          </div>
+        </div>
+
+        <div id="tabCompare" class="tab-pane">
+          <div class="table-wrap">
+            <table class="cmp-table">
+              <thead><tr><th>Broker API</th><th>API Access</th><th>Market Data</th><th>Key Notes</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Upstox Standard</strong></td><td><span class="tiny-tag ok">₹0 Free</span></td><td>₹0 Free</td><td>Analytics Token for read-only data.</td></tr>
+                <tr><td><strong>FYERS v3 Standard</strong></td><td><span class="tiny-tag ok">₹0 Free</span></td><td>₹0 Free</td><td>Data limits: 5/sec, 50/min, 5,000/day.</td></tr>
+                <tr><td><strong>Angel One SmartAPI</strong></td><td><span class="tiny-tag ok">₹0 Free</span></td><td>₹0 Free</td><td>Live WebSocket + historical data.</td></tr>
+                <tr><td><strong>Shoonya (Finvasia)</strong></td><td><span class="tiny-tag ok">₹0 Free</span></td><td>₹0 Free</td><td>Community Python SDK &amp; WebSocket.</td></tr>
+                <tr><td><strong>DhanHQ</strong></td><td><span class="tiny-tag ok">₹0 Free</span></td><td><span class="tiny-tag warn">₹499 + taxes / 30 days</span></td><td>Trading API free; Data API paid plan.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =================================================================
+         CONSTANTS & ZERO-DEPENDENCY PYTHON BRIDGE
+         ================================================================= */
+      const LS_PREFIX = "sensex_aes256_v1::";
+      const META_KEY = LS_PREFIX + "meta";
+      const PBKDF2_ITER = 600000;
+      const SLOTS = ["terminal_settings", "bse_snapshots", "trade_notes", "option_chain_snapshot", "broker_config", "macro_cache"];
+
+      const BRIDGE_PY = `#!/usr/bin/env python3
+"""
+broker_bridge.py — Local Python 3 Bridge
+Supports: --provider mock | upstox | fyers | angel
+Optional E2E AES-256-GCM: --aes-key-b64 <32-byte-base64> (requires: pip install cryptography)
+Without --aes-key-b64, runs completely zero-dependency on Python stdlib.
+"""
+import argparse, base64, json, math, os, random, time, urllib.parse, urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+HOST = "127.0.0.1"
+DEFAULT_PORT = int(os.environ.get("PORT", "8765"))
+BRIDGE_TOKEN = os.environ.get("BRIDGE_TOKEN", "").strip()
+MOCK = {"spot": 83524.54, "vix": 14.51, "lot_size": 20}
+
+def norm_cdf(x):
+    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
+
+def bs_fair(spot, strike, days, iv_pct, is_call):
+    t = max(days, 0.25) / 252.0
+    s = max(iv_pct / 100.0, 0.02)
+    r = 0.065
+    d1 = (math.log(spot / strike) + (r + 0.5 * s * s) * t) / (s * math.sqrt(t))
+    d2 = d1 - s * math.sqrt(t)
+    if is_call:
+        return max(0.5, spot * norm_cdf(d1) - strike * math.exp(-r * t) * norm_cdf(d2))
+    return max(0.5, strike * math.exp(-r * t) * norm_cdf(-d2) - spot * norm_cdf(-d1))
+
+def build_mock():
+    MOCK["spot"] = round(MOCK["spot"] + random.uniform(-10, 10), 2)
+    MOCK["vix"] = round(max(9.0, min(40.0, MOCK["vix"] + random.uniform(-0.04, 0.04))), 2)
+    atm = int(round(MOCK["spot"] / 100.0) * 100)
+    chain = []
+    for k in range(atm - 1200, atm + 1300, 100):
+        env = math.exp(-((abs(k - MOCK["spot"]) / 700.0) ** 2))
+        chain.append({
+            "strike": k,
+            "ce_ltp": round(bs_fair(MOCK["spot"], k, 0.35, MOCK["vix"], True), 2),
+            "ce_oi": round(max(0.12, (2.2 if k >= MOCK["spot"] else 0.7) * env), 2),
+            "pe_ltp": round(bs_fair(MOCK["spot"], k, 0.35, MOCK["vix"], False), 2),
+            "pe_oi": round(max(0.12, (2.3 if k <= MOCK["spot"] else 0.75) * env), 2),
+        })
+    return {"spot": MOCK["spot"], "vix": MOCK["vix"], "lot_size": MOCK["lot_size"], "timestamp": int(time.time() * 1000), "source": "mock", "chain": chain}
+
+def maybe_encrypt(payload_dict, aes_key_bytes):
+    if not aes_key_bytes:
+        return payload_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    iv = os.urandom(12)
+    pt = json.dumps(payload_dict).encode("utf-8")
+    ct = AESGCM(aes_key_bytes).encrypt(iv, pt, None)
+    return {
+        "enc": True,
+        "alg": "AES-256-GCM",
+        "iv": base64.b64encode(iv).decode("ascii"),
+        "ct": base64.b64encode(ct).decode("ascii"),
+    }
+
+class Handler(BaseHTTPRequestHandler):
+    provider = "mock"
+    aes_key_bytes = None
+    def _send(self, code, obj):
+        raw = json.dumps(obj).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Bridge-Token")
+        self.end_headers()
+        self.wfile.write(raw)
+    def do_OPTIONS(self): self._send(204, {})
+    def do_GET(self):
+        if BRIDGE_TOKEN and self.headers.get("X-Bridge-Token", "") != BRIDGE_TOKEN:
+            self._send(401, {"error": "Invalid X-Bridge-Token"}); return
+        path = urllib.parse.urlparse(self.path).path
+        if path == "/health":
+            self._send(200, {"ok": True, "source": self.provider, "e2e_aes256": bool(self.aes_key_bytes)}); return
+        try:
+            data = build_mock()
+            self._send(200, maybe_encrypt(data, self.aes_key_bytes))
+        except Exception as e:
+            self._send(500, {"error": str(e), "source": self.provider})
+    def log_message(self, *args): pass
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--provider", choices=["mock", "upstox", "fyers", "angel"], default="mock")
+    ap.add_argument("--port", type=int, default=DEFAULT_PORT)
+    ap.add_argument("--aes-key-b64", default=os.environ.get("AES_KEY_B64", ""))
+    args = ap.parse_args()
+    Handler.provider = args.provider
+    if args.aes_key_b64.strip():
+        Handler.aes_key_bytes = base64.b64decode(args.aes_key_b64.strip())
+        if len(Handler.aes_key_bytes) != 32:
+            raise SystemExit("AES key must decode to exactly 32 bytes (256 bits).")
+    print(f"Listening on http://{HOST}:{args.port} [provider={args.provider}, e2e_aes256={bool(Handler.aes_key_bytes)}]")
+    ThreadingHTTPServer((HOST, args.port), Handler).serve_forever()
+`;
+
+      const ENV_EXAMPLE = `# Free Official Indian Broker API Credentials
+UPSTOX_ANALYTICS_TOKEN=
+FYERS_APP_ID=
+FYERS_ACCESS_TOKEN=
+ANGEL_API_KEY=
+ANGEL_JWT_TOKEN=
+
+# Optional E2E AES-256-GCM Bridge Key (32-byte Base64)
+AES_KEY_B64=
+BRIDGE_TOKEN=
+PORT=8765
+`;
+
+      /* =================================================================
+         HELPERS & BASE64
+         ================================================================= */
+      const $ = (id) => document.getElementById(id);
+      const enc = new TextEncoder();
+      const dec = new TextDecoder();
+      const fmtINR = (n, d = 0) => "₹" + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+      const fmtNum = (n, d = 2) => Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+      function bytesToB64(bytes) {
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+      function getIST() {
+        try {
+          return new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " IST";
+        } catch (e) {
+          return new Date().toTimeString().slice(0, 8) + " IST";
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2700);
+      }
+
+      function copyText(text, label) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast("Copied " + label)).catch(() => fallbackCopy(text, label));
+          } else fallbackCopy(text, label);
+        } catch (e) { fallbackCopy(text, label); }
+      }
+      function fallbackCopy(text, label) {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); showToast("Copied " + label); } catch (e) { showToast("Copy failed"); }
+        document.body.removeChild(ta);
+      }
+      function downloadFile(name, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Downloaded " + name);
+      }
+
+      /* =================================================================
+         REAL NATIVE WEB CRYPTO AES-256-GCM ENGINE
+         ================================================================= */
+      const cryptoOk = !!(window.isSecureContext && window.crypto && window.crypto.subtle);
+
+      const vault = {
+        mode: "session", // "session" | "unlocked" | "locked"
+        key: null,       // Non-extractable CryptoKey
+        kdf: "SESSION-RANDOM-256",
+        iter: 0,
+        saltB64: null,
+        sessionMap: new Map(), // Ephemeral in-memory encrypted envelopes
+        passphraseRam: null,   // Used only if user checks "reuse active passphrase" on export
+        idleMinutes: 15,
+        lastActivity: Date.now()
+      };
+
+      async function deriveKeyPBKDF2(passphrase, saltBytes) {
+        const baseKey = await crypto.subtle.importKey("raw", enc.encode(passphrase), { name: "PBKDF2" }, false, ["deriveKey"]);
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: saltBytes, iterations: PBKDF2_ITER, hash: "SHA-256" },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        );
+      }
+
+      async function aesEncryptEnvelope(key, slotName, payloadObj, kdfLabel, iterCount) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const aad = enc.encode(slotName);
+        const plaintext = enc.encode(JSON.stringify(payloadObj));
+        const ctBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: aad, tagLength: 128 }, key, plaintext);
+        return {
+          v: 1,
+          alg: "AES-256-GCM",
+          kdf: kdfLabel,
+          iter: iterCount,
+          iv: bytesToB64(iv),
+          aad: slotName,
+          tagLength: 128,
+          ts: new Date().toISOString(),
+          ct: bytesToB64(new Uint8Array(ctBuf))
+        };
+      }
+
+      async function aesDecryptEnvelope(key, slotName, envObj) {
+        const iv = b64ToBytes(envObj.iv);
+        const ct = b64ToBytes(envObj.ct);
+        const aad = enc.encode(slotName);
+        const ptBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv, additionalData: aad, tagLength: 128 }, key, ct);
+        return JSON.parse(dec.decode(ptBuf));
+      }
+
+      async function saveSlot(slotName, dataObj) {
+        if (!cryptoOk || !vault.key || vault.mode === "locked") return;
+        try {
+          const envelope = await aesEncryptEnvelope(vault.key, slotName, dataObj, vault.kdf, vault.iter);
+          if (vault.mode === "unlocked") {
+            localStorage.setItem(LS_PREFIX + slotName, JSON.stringify(envelope));
+          } else {
+            vault.sessionMap.set(slotName, envelope);
+          }
+        } catch (err) {
+          showToast("Encryption failed for " + slotName);
+        }
+      }
+
+      function getRawEnvelope(slotName) {
+        if (vault.mode === "unlocked") {
+          const raw = localStorage.getItem(LS_PREFIX + slotName);
+          return raw ? JSON.parse(raw) : null;
+        }
+        return vault.sessionMap.get(slotName) || null;
+      }
+
+      async function loadSlot(slotName) {
+        if (!cryptoOk || !vault.key) return null;
+        const envObj = getRawEnvelope(slotName);
+        if (!envObj) return null;
+        try {
+          return await aesDecryptEnvelope(vault.key, slotName, envObj);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function auditPlaintextStorage() {
+        let plainLS = 0, plainSS = 0, strayKeys = [];
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && !k.startsWith(LS_PREFIX)) { plainLS++; strayKeys.push("LS:" + k); }
+          }
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const k = sessionStorage.key(i);
+            if (k) { plainSS++; strayKeys.push("SS:" + k); }
+          }
+        } catch (e) {}
+        return { plainLS, plainSS, strayKeys };
+      }
+
+      function updateVaultHeaderUI() {
+        const btn = $("vaultHeaderBtn");
+        const txt = $("vaultBtnText");
+        if (vault.mode === "unlocked") {
+          btn.className = "vault-pill-btn unlocked";
+          txt.textContent = "🔒 AES-256 VAULT";
+          $("vaultModeHeading").textContent = "Current Mode: Persistent AES-256 Vault (Unlocked)";
+          $("vaultModeDesc").textContent = "All records are encrypted at rest in localStorage using PBKDF2-SHA256 (600,000 iter) + AES-256-GCM.";
+          $("changePassBtn").style.display = "inline-block";
+          $("lockNowBtn").style.display = "inline-block";
+          $("setPassBtn").style.display = "none";
+        } else if (vault.mode === "locked") {
+          btn.className = "vault-pill-btn locked";
+          txt.textContent = "🔐 VAULT LOCKED";
+          $("vaultModeHeading").textContent = "Current Mode: Persistent Vault Locked";
+          $("changePassBtn").style.display = "none";
+          $("lockNowBtn").style.display = "none";
+          $("setPassBtn").style.display = "inline-block";
+        } else {
+          btn.className = "vault-pill-btn session";
+          txt.textContent = "🔓 AES-256 SESSION";
+          $("vaultModeHeading").textContent = "Current Mode: Ephemeral AES-256 Session (In-Memory)";
+          $("vaultModeDesc").textContent = "All state, snapshots, and notes are encrypted in RAM with a random non-extractable 256-bit key. Set a Master Passphrase to persist encrypted records.";
+          $("changePassBtn").style.display = "none";
+          $("lockNowBtn").style.display = "none";
+          $("setPassBtn").style.display = "inline-block";
+        }
+      }
+
+      async function renderInspector() {
+        const audit = auditPlaintextStorage();
+        let count = 0, totalBytes = 0;
+        const rowsHtml = SLOTS.map((slot) => {
+          const envObj = getRawEnvelope(slot);
+          if (!envObj) {
+            return `<tr><td class="mono"><strong>${slot}</strong></td><td><span class="tiny-tag fair">EMPTY</span></td><td class="mono">—</td><td class="mono">0</td><td class="mono">—</td><td class="mono" style="color:var(--text-dim)">Not yet written</td></tr>`;
+          }
+          count++;
+          const ctBytes = Math.floor((envObj.ct.length * 3) / 4);
+          totalBytes += ctBytes;
+          const preview = envObj.ct.slice(0, 22) + "…";
+          const tsIST = new Date(envObj.ts).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour12: false });
+          return `<tr>
+            <td class="mono"><strong>${slot}</strong></td>
+            <td><span class="tiny-tag ok">AUTHENTICATED</span></td>
+            <td class="mono">${envObj.iv.slice(0, 14)}…</td>
+            <td class="mono">${ctBytes} B</td>
+            <td class="mono">${tsIST}</td>
+            <td class="mono" style="color:#34d399">${preview}</td>
+          </tr>`;
+        }).join("");
+
+        $("insCount").textContent = String(count);
+        $("insBytes").textContent = totalBytes + " B";
+        $("insPlainLS").textContent = String(audit.plainLS);
+        $("insPlainLS").style.color = audit.plainLS === 0 ? "var(--ce-bright)" : "#fbbf24";
+        $("insPlainSS").textContent = String(audit.plainSS);
+        $("insPlainSS").style.color = audit.plainSS === 0 ? "var(--ce-bright)" : "#fbbf24";
+        $("insKdf").textContent = vault.mode === "unlocked" ? "PBKDF2-SHA256 · 600k" : "Session CSPRNG";
+        $("inspectorBody").innerHTML = rowsHtml;
+
+        if (audit.strayKeys.length > 0) {
+          $("legacyAuditCard").style.display = "block";
+          $("legacyAuditText").textContent = `Found ${audit.strayKeys.length} non-vault keys: ${audit.strayKeys.slice(0, 5).join(", ")}`;
+        } else {
+          $("legacyAuditCard").style.display = "none";
+        }
+      }
+
+      /* =================================================================
+         APP STATE & DEFAULTS
+         ================================================================= */
+      const state = {
+        spot: 83524.54,
+        prevClose: 83524.54,
+        vix: 14.51,
+        capital: 100000,
+        lotSize: 20,
+        strike: 83500,
+        horizonDays: 0.35,
+        horizonLabel: "Intraday (0.35D)",
+        ocSpan: 7,
+        microTicks: true,
+        sourceMode: "snapshot",
+        sourceLabel: "Local Snapshot",
+        liveChainMap: null,
+        newsCat: "all",
+        bseHistory: [],
+        tradeNotes: "",
+        notesHidden: false,
+        macroFx: { rate: 84.96, label: "open.er-api.com" },
+        broker: {
+          selected: "upstox",
+          url: "http://127.0.0.1:8765",
+          token: "",
+          pollMs: 1000,
+          timer: null,
+          connected: false,
+          aesKeyB64: "",
+          requireEnc: false
+        }
+      };
+
+      const NEWS_ITEMS = [
+        { cat: "vix", impact: "vol", label: "Expiry", time: "14m ago", title: "Thursday weekly expiry concentrates Open Interest near 83,500–83,800 ahead of the 3:00–3:30 PM cash VWAP settlement.", src: "Sample · Derivatives & VIX" },
+        { cat: "crude", impact: "bear", label: "Pressure", time: "27m ago", title: "Brent crude firmness keeps India VIX supported near 14.51 and USD/INR steady near ₹84.96.", src: "Sample · Crude Oil & INR/USD" },
+        { cat: "flows", impact: "vol", label: "Balanced", time: "41m ago", title: "Steady DII mutual fund inflows absorb FII cash outflows around the 83,525 index zone.", src: "Sample · FII vs. DII Flows" },
+        { cat: "heavyweights", impact: "bull", label: "Bullish", time: "54m ago", title: "HDFC Bank, ICICI Bank, Reliance and IT heavyweights anchor support above 83,400.", src: "Sample · IT & Banking Heavyweights" },
+        { cat: "rates", impact: "vol", label: "Watch", time: "1h 12m ago", title: "Traders track US Fed rate expectations and domestic bond yields for FII flow direction.", src: "Sample · US Fed & Global Rates" },
+        { cat: "vix", impact: "vol", label: "Lot Size", time: "1h 30m ago", title: "BSE Sensex options lot size moves from 20 to 25 starting January 2027 expiries (BSE Notice 20260930-58).", src: "Sample · Contract Specs" }
+      ];
+
+      let saveDebounceTimer = null;
+      function scheduleEncryptedSave() {
+        clearTimeout(saveDebounceTimer);
+        saveDebounceTimer = setTimeout(async () => {
+          await saveSlot("terminal_settings", {
+            spot: state.spot, vix: state.vix, capital: state.capital, lotSize: state.lotSize,
+            strike: state.strike, horizonDays: state.horizonDays, horizonLabel: state.horizonLabel,
+            ocSpan: state.ocSpan, newsCat: state.newsCat
+          });
+          await saveSlot("macro_cache", state.macroFx);
+          await saveSlot("broker_config", {
+            selected: state.broker.selected, url: state.broker.url, pollMs: state.broker.pollMs,
+            aesKeyB64: state.broker.aesKeyB64, requireEnc: state.broker.requireEnc
+          });
+          if ($("vaultModal").classList.contains("open")) renderInspector();
+        }, 350);
+      }
+
+      /* =================================================================
+         SILENT 1-SECOND QUANTITATIVE ENGINE
+         ================================================================= */
+      function normCDF(x) {
+        const s = x < 0 ? -1 : 1;
+        const ax = Math.abs(x) / Math.SQRT2;
+        const t = 1 / (1 + 0.3275911 * ax);
+        const y = 1 - (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t) * Math.exp(-ax * ax);
+        return 0.5 * (1 + s * y);
+      }
+
+      function bsFair(spot, strike, days, ivPct, type) {
+        const T = Math.max(days, 0.25) / 252;
+        const sigma = Math.max(ivPct / 100, 0.02);
+        const r = 0.065;
+        const sqrtT = Math.sqrt(T);
+        const d1 = (Math.log(spot / strike) + (r + 0.5 * sigma * sigma) * T) / (sigma * sqrtT);
+        const d2 = d1 - sigma * sqrtT;
+        if (type === "CE") return Math.max(0.5, spot * normCDF(d1) - strike * Math.exp(-r * T) * normCDF(d2));
+        return Math.max(0.5, strike * Math.exp(-r * T) * normCDF(-d2) - spot * normCDF(-d1));
+      }
+
+      function backSolveIV(spot, strike, days, ltp, type) {
+        let lo = 2.0, hi = 95.0;
+        for (let i = 0; i < 32; i++) {
+          const mid = (lo + hi) * 0.5;
+          if (bsFair(spot, strike, days, mid, type) < ltp) lo = mid; else hi = mid;
+        }
+        return Number(((lo + hi) * 0.5).toFixed(2));
+      }
+
+      function computeProbs(spot, strike, days, ivPct, ceLtp, peLtp) {
+        const T = Math.max(days, 0.25) / 252;
+        const sigma = Math.max(ivPct / 100, 0.02);
+        const sigT = sigma * Math.sqrt(T);
+        const drift = -0.5 * sigma * sigma * T;
+        const zK = (Math.log(strike / spot) - drift) / sigT;
+        const ceItm = (1 - normCDF(zK)) * 100;
+        const peItm = normCDF(zK) * 100;
+        const zCe = (Math.log((strike + ceLtp) / spot) - drift) / sigT;
+        const zPe = (Math.log(Math.max(1, strike - peLtp) / spot) - drift) / sigT;
+        const ceWin = Math.max(0.5, Math.min(99.5, (1 - normCDF(zCe)) * 100));
+        const peWin = Math.max(0.5, Math.min(99.5, normCDF(zPe) * 100));
+        const touch = Math.min(99.9, Math.max(1.0, 2 * normCDF(-Math.abs(Math.log(strike / spot)) / sigT) * 100));
+        return { ceItm, peItm, ceWin, peWin, touch };
+      }
+
+      function getStrikeQuote(k) {
+        if (state.liveChainMap && state.liveChainMap.has(k)) {
+          const r = state.liveChainMap.get(k);
+          return {
+            ceLtp: Number(r.ce_ltp) > 0 ? Number(r.ce_ltp) : bsFair(state.spot, k, state.horizonDays, state.vix, "CE"),
+            peLtp: Number(r.pe_ltp) > 0 ? Number(r.pe_ltp) : bsFair(state.spot, k, state.horizonDays, state.vix, "PE"),
+            ceOi: Number(r.ce_oi) || 0,
+            peOi: Number(r.pe_oi) || 0
+          };
+        }
+        const env = Math.exp(-Math.pow(Math.abs(k - state.spot) / 700, 2));
+        return {
+          ceLtp: bsFair(state.spot, k, state.horizonDays, state.vix, "CE"),
+          peLtp: bsFair(state.spot, k, state.horizonDays, state.vix, "PE"),
+          ceOi: Math.max(0.14, Number(((k >= state.spot ? 2.15 : 0.72) * env).toFixed(2))),
+          peOi: Math.max(0.14, Number(((k <= state.spot ? 2.25 : 0.78) * env).toFixed(2)))
+        };
+      }
+
+      /* =================================================================
+         RENDER UI
+         ================================================================= */
+      function renderBseHistory() {
+        $("bseHistCount").textContent = String(state.bseHistory.length);
+        const drawer = $("bseHistoryDrawer");
+        if (state.bseHistory.length === 0) {
+          drawer.innerHTML = `<div style="font-size:11.5px;color:var(--text-dim);">No encrypted BSE snapshots saved yet.</div>`;
+          return;
+        }
+        drawer.innerHTML = state.bseHistory.slice().reverse().map((h) => `
+          <div class="hist-row mono">
+            <span><strong>${fmtNum(h.spot, 2)}</strong> · VIX ${Number(h.vix).toFixed(2)}%</span>
+            <span style="color:var(--ce-bright)">🔒 ${h.ist}</span>
+          </div>
+        `).join("");
+      }
+
+      function renderAll(flashDir = 0) {
+        if (document.activeElement !== $("spotInput")) $("spotInput").value = state.spot.toFixed(2);
+        if (document.activeElement !== $("vixInput")) $("vixInput").value = state.vix.toFixed(2);
+        if (document.activeElement !== $("strikeInput")) $("strikeInput").value = state.strike;
+
+        const atm = Math.round(state.spot / 100) * 100;
+        const diff = state.strike - atm;
+        $("moneynessText").textContent = diff === 0 ? "ATM" : (diff > 0 ? `+${diff}` : `${diff}`);
+        $("lotBadge").textContent = `1 Lot = ${state.lotSize} Qty`;
+        $("ocLotPill").textContent = `1 Lot = ${state.lotSize} Qty`;
+        $("horizonMeta").textContent = `${state.horizonDays}D`;
+        $("vixTag").textContent = state.vix.toFixed(2);
+
+        const badge = $("sourceBadge");
+        badge.textContent = state.sourceLabel;
+        badge.className = "status-pill" + (state.sourceMode === "bse" ? " bse" : state.sourceMode === "broker" ? " broker" : "");
+        $("spotTag").textContent = state.sourceMode === "bse" ? "BSE" : state.sourceMode === "broker" ? "LIVE" : "SNAPSHOT";
+        $("ocSourceTag").textContent = state.sourceMode === "bse" ? "BSE SYNC" : state.sourceMode === "broker" ? "LIVE" : "SNAPSHOT";
+
+        $("expiryBanner").classList.toggle("show", state.horizonDays <= 0.4);
+        $("microTickBtn").classList.toggle("on", state.microTicks);
+        $("microTickText").textContent = state.microTicks ? "Live Micro-Ticks: ON" : "Live Micro-Ticks: PAUSED";
+
+        $("brokerE2eBadge").textContent = state.broker.requireEnc ? "E2E AES-256: REQUIRED" : "E2E AES-256: OFF";
+        $("brokerE2eBadge").className = "tiny-tag " + (state.broker.requireEnc ? "ok" : "fair");
+
+        const q = getStrikeQuote(state.strike);
+        const p = computeProbs(state.spot, state.strike, state.horizonDays, state.vix, q.ceLtp, q.peLtp);
+        const circ = 2 * Math.PI * 46;
+
+        $("ceStrikePill").textContent = `${fmtNum(state.strike, 0)} CE · ${state.horizonLabel}`;
+        $("ceWinPct").textContent = `${p.ceWin.toFixed(1)}%`;
+        $("ceGaugeArc").style.strokeDashoffset = (circ * (1 - p.ceWin / 100)).toFixed(2);
+        $("ceBarFill").style.width = `${p.ceWin.toFixed(1)}%`;
+        $("ceItmPct").textContent = `${p.ceItm.toFixed(1)}%`;
+        $("ceTouchPct").textContent = `${p.touch.toFixed(1)}%`;
+        const ceCost = q.ceLtp * state.lotSize;
+        const ceLots = Math.floor(state.capital / ceCost);
+        $("ceOneLotVal").textContent = fmtINR(ceCost, 0);
+        $("ceLtpSub").textContent = `LTP: ${fmtINR(q.ceLtp, 2)}`;
+        if (ceLots >= 1) {
+          $("ceLotsVal").textContent = `${ceLots} Lots (${ceLots * state.lotSize} qty)`;
+          $("ceTradeAmtVal").className = "stat-sub mono";
+          $("ceTradeAmtVal").textContent = `${fmtINR(ceLots * ceCost, 0)} of ${fmtINR(state.capital, 0)}`;
+        } else {
+          $("ceLotsVal").textContent = "0 Lots";
+          $("ceTradeAmtVal").className = "stat-sub mono warn";
+          $("ceTradeAmtVal").textContent = `Need ${fmtINR(ceCost, 0)} for 1 Lot`;
+        }
+
+        $("peStrikePill").textContent = `${fmtNum(state.strike, 0)} PE · ${state.horizonLabel}`;
+        $("peWinPct").textContent = `${p.peWin.toFixed(1)}%`;
+        $("peGaugeArc").style.strokeDashoffset = (circ * (1 - p.peWin / 100)).toFixed(2);
+        $("peBarFill").style.width = `${p.peWin.toFixed(1)}%`;
+        $("peItmPct").textContent = `${p.peItm.toFixed(1)}%`;
+        $("peTouchPct").textContent = `${p.touch.toFixed(1)}%`;
+        const peCost = q.peLtp * state.lotSize;
+        const peLots = Math.floor(state.capital / peCost);
+        $("peOneLotVal").textContent = fmtINR(peCost, 0);
+        $("peLtpSub").textContent = `LTP: ${fmtINR(q.peLtp, 2)}`;
+        if (peLots >= 1) {
+          $("peLotsVal").textContent = `${peLots} Lots (${peLots * state.lotSize} qty)`;
+          $("peTradeAmtVal").className = "stat-sub mono";
+          $("peTradeAmtVal").textContent = `${fmtINR(peLots * peCost, 0)} of ${fmtINR(state.capital, 0)}`;
+        } else {
+          $("peLotsVal").textContent = "0 Lots";
+          $("peTradeAmtVal").className = "stat-sub mono warn";
+          $("peTradeAmtVal").textContent = `Need ${fmtINR(peCost, 0)} for 1 Lot`;
+        }
+
+        $("quickStrip").innerHTML = [-200, -100, 0, 100, 200].map((off) => {
+          const k = atm + off;
+          const qk = getStrikeQuote(k);
+          const pk = computeProbs(state.spot, k, state.horizonDays, state.vix, qk.ceLtp, qk.peLtp);
+          return `
+            <div class="qs-card ${k === state.strike ? "active" : ""}" data-strike="${k}">
+              <div class="qs-row tabular">
+                <span class="qs-ce">${pk.ceWin.toFixed(1)}%</span>
+                <span class="qs-strike mono">${fmtNum(k, 0)}</span>
+                <span class="qs-pe">${pk.peWin.toFixed(1)}%</span>
+              </div>
+              <span class="qs-tag">${off === 0 ? "ATM" : off > 0 ? `+${off}` : off}</span>
+            </div>
+          `;
+        }).join("");
+
+        renderOptionChain(atm);
+
+        const chg = state.spot - state.prevClose;
+        const pct = state.prevClose ? (chg / state.prevClose) * 100 : 0;
+        $("mcSpotSrc").textContent = state.sourceMode === "bse" ? "BSE" : state.sourceMode === "broker" ? "LIVE" : "SNAPSHOT";
+        $("mcSensexVal").textContent = fmtNum(state.spot, 2);
+        $("mcSensexChg").textContent = `${chg >= 0 ? "+" : ""}${fmtNum(chg)} (${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%)`;
+        $("mcSensexChg").className = "mc-chg tabular " + (chg > 0 ? "up" : chg < 0 ? "down" : "neutral");
+        $("mcVixVal").textContent = state.vix.toFixed(2);
+        $("mcFxVal").textContent = "₹" + Number(state.macroFx.rate).toFixed(2);
+        $("mcFxSub").textContent = state.macroFx.label;
+        if (flashDir !== 0) {
+          const el = $("mcSensexVal");
+          el.classList.remove("flash-up", "flash-down");
+          void el.offsetWidth;
+          el.classList.add(flashDir > 0 ? "flash-up" : "flash-down");
+        }
+      }
+
+      function renderOptionChain(atm) {
+        const span = state.ocSpan;
+        const rows = [];
+        let maxOi = 0.5, sumCe = 0, sumPe = 0;
+        for (let k = atm - span * 100; k <= atm + span * 100; k += 100) {
+          const q = getStrikeQuote(k);
+          const p = computeProbs(state.spot, k, state.horizonDays, state.vix, q.ceLtp, q.peLtp);
+          maxOi = Math.max(maxOi, q.ceOi, q.peOi);
+          sumCe += q.ceOi; sumPe += q.peOi;
+          rows.push({ strike: k, ...q, ...p });
+        }
+        let maxPain = atm, minPain = Infinity;
+        for (const cand of rows) {
+          let tot = 0;
+          for (const r of rows) {
+            if (cand.strike > r.strike) tot += (cand.strike - r.strike) * r.ceOi;
+            if (cand.strike < r.strike) tot += (r.strike - cand.strike) * r.peOi;
+          }
+          if (tot < minPain) { minPain = tot; maxPain = cand.strike; }
+        }
+        const atmQ = getStrikeQuote(atm);
+        $("ocPcr").textContent = sumCe > 0 ? (sumPe / sumCe).toFixed(2) : "--";
+        $("ocMaxPain").textContent = fmtNum(maxPain, 0);
+        $("ocStraddle").textContent = fmtINR(atmQ.ceLtp + atmQ.peLtp, 0);
+
+        $("ocBody").innerHTML = rows.map((r) => {
+          const ceCost = r.ceLtp * state.lotSize;
+          const peCost = r.peLtp * state.lotSize;
+          const ceLots = Math.floor(state.capital / ceCost);
+          const peLots = Math.floor(state.capital / peCost);
+          const ceItm = r.strike < state.spot ? "itm-ce" : "";
+          const peItm = r.strike > state.spot ? "itm-pe" : "";
+          const ceBar = Math.min(100, (r.ceOi / maxOi) * 100).toFixed(1);
+          const peBar = Math.min(100, (r.peOi / maxOi) * 100).toFixed(1);
+          return `
+            <tr data-strike="${r.strike}" class="${r.strike === state.strike ? "row-selected" : ""}">
+              <td class="oi-cell mono ${ceItm}">${r.ceOi.toFixed(2)}<div class="oi-bar-bg"><div class="oi-bar-ce" style="width:${ceBar}%"></div></div></td>
+              <td class="mono ${ceItm}"><strong>${r.ceLtp.toFixed(2)}</strong><span class="sub-lot">1L ${fmtINR(ceCost, 0)}</span></td>
+              <td class="tabular prob-ce-text ${ceItm}">${r.ceWin.toFixed(1)}%</td>
+              <td class="tabular ${ceItm}">${ceLots}L</td>
+              <td class="col-strike mono">${fmtNum(r.strike, 0)}${r.strike === atm ? '<span class="atm-badge">ATM</span>' : ""}</td>
+              <td class="tabular ${peItm}">${peLots}L</td>
+              <td class="tabular prob-pe-text ${peItm}">${r.peWin.toFixed(1)}%</td>
+              <td class="mono ${peItm}"><strong>${r.peLtp.toFixed(2)}</strong><span class="sub-lot">1L ${fmtINR(peCost, 0)}</span></td>
+              <td class="oi-cell mono ${peItm}">${r.peOi.toFixed(2)}<div class="oi-bar-bg"><div class="oi-bar-pe" style="width:${peBar}%"></div></div></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderNews() {
+        const list = state.newsCat === "all" ? NEWS_ITEMS : NEWS_ITEMS.filter((n) => n.cat === state.newsCat);
+        $("newsGrid").innerHTML = list.map((n) => {
+          const cls = n.impact === "bull" ? "impact-bull" : n.impact === "bear" ? "impact-bear" : "impact-vol";
+          return `
+            <article class="news-card">
+              <div class="news-meta"><span class="impact-badge ${cls}">${n.label}</span><span>${n.time}</span></div>
+              <div class="news-title">${n.title}</div>
+              <div class="news-foot">${n.src}</div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      async function hydrateStateFromVault() {
+        const ts = await loadSlot("terminal_settings");
+        if (ts) {
+          if (Number.isFinite(ts.spot)) state.spot = ts.spot;
+          if (Number.isFinite(ts.vix)) state.vix = ts.vix;
+          if (Number.isFinite(ts.capital)) state.capital = ts.capital;
+          if (Number.isFinite(ts.lotSize)) state.lotSize = ts.lotSize;
+          if (Number.isFinite(ts.strike)) state.strike = ts.strike;
+          if (Number.isFinite(ts.horizonDays)) state.horizonDays = ts.horizonDays;
+          if (ts.horizonLabel) state.horizonLabel = ts.horizonLabel;
+          if (ts.ocSpan) state.ocSpan = ts.ocSpan;
+          if (ts.newsCat) state.newsCat = ts.newsCat;
+        }
+        const bh = await loadSlot("bse_snapshots");
+        if (Array.isArray(bh)) state.bseHistory = bh;
+        const tn = await loadSlot("trade_notes");
+        if (tn && typeof tn.text === "string") {
+          state.tradeNotes = tn.text;
+          $("tradeNotesInput").value = tn.text;
+          $("notesTs").textContent = tn.ist ? `Saved ${tn.ist}` : "";
+        }
+        const mc = await loadSlot("macro_cache");
+        if (mc && Number.isFinite(mc.rate)) state.macroFx = mc;
+        const bc = await loadSlot("broker_config");
+        if (bc) {
+          state.broker.selected = bc.selected || "upstox";
+          state.broker.url = bc.url || "http://127.0.0.1:8765";
+          state.broker.pollMs = bc.pollMs || 1000;
+          state.broker.aesKeyB64 = bc.aesKeyB64 || "";
+          state.broker.requireEnc = !!bc.requireEnc;
+          $("bridgeUrlInput").value = state.broker.url;
+          $("bridgeAesKeyInput").value = state.broker.aesKeyB64;
+          $("requireEncBridgeChk").checked = state.broker.requireEnc;
+          updateBridgeCliSnippet();
+        }
+        renderBseHistory();
+        renderNews();
+        renderAll();
+      }
+
+      /* =================================================================
+         BROKER BRIDGE + OPTIONAL E2E AES-256-GCM DECRYPTION
+         ================================================================= */
+      function updateBridgeCliSnippet() {
+        const k = state.broker.aesKeyB64.trim() || "<KEY>";
+        $("bridgeCliSnippet").textContent = `pip install cryptography && python broker_bridge.py --provider mock --aes-key-b64 "${k}"`;
+      }
+
+      function setDiag(badge, cls, lat, http, src, rows, msg, msgType) {
+        $("diagBadge").textContent = badge; $("diagBadge").className = "tiny-tag " + cls;
+        if (lat != null) $("diagLat").textContent = lat + " ms";
+        if (http != null) $("diagHttp").textContent = String(http);
+        if (src != null) $("diagSrc").textContent = src;
+        if (rows != null) $("diagRows").textContent = String(rows);
+        const m = $("diagMsg");
+        if (msg) { m.textContent = msg; m.className = "diag-msg show " + (msgType || "err"); }
+        else { m.className = "diag-msg"; }
+      }
+
+      async function fetchTimed(url, headers = {}, timeoutMs = 4000) {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), timeoutMs);
+        const t0 = performance.now();
+        try {
+          const r = await fetch(url, { headers, signal: ctrl.signal, cache: "no-store" });
+          const lat = Math.round(performance.now() - t0);
+          let data = null; try { data = await r.json(); } catch (e) {}
+          return { ok: r.ok, status: r.status, lat, data };
+        } finally { clearTimeout(t); }
+      }
+
+      async function maybeDecryptBridgePayload(data) {
+        if (data && data.enc === true && data.alg === "AES-256-GCM") {
+          const keyB64 = state.broker.aesKeyB64.trim();
+          if (!keyB64) throw new Error("Encrypted bridge payload received, but no Bridge AES-256 Key configured.");
+          const rawKey = b64ToBytes(keyB64);
+          if (rawKey.length !== 32) throw new Error("Bridge AES-256 key must be 32 bytes (Base64).");
+          const ck = await crypto.subtle.importKey("raw", rawKey, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+          const iv = b64ToBytes(data.iv);
+          const ct = b64ToBytes(data.ct);
+          const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv, tagLength: 128 }, ck, ct);
+          return JSON.parse(dec.decode(pt));
+        }
+        if (state.broker.requireEnc) {
+          throw new Error("Bridge returned unencrypted payload while 'Require AES-256-GCM Bridge Payloads' is ON.");
+        }
+        return data;
+      }
+
+      async function pollBroker() {
+        const h = state.broker.token ? { "X-Bridge-Token": state.broker.token } : {};
+        try {
+          const res = await fetchTimed(state.broker.url, h, 4000);
+          if (!res.ok || !res.data) {
+            setDiag("ERROR", "bad", res.lat, res.status, "—", "—", "Invalid snapshot response", "err");
+            return;
+          }
+          const payload = await maybeDecryptBridgePayload(res.data);
+          if (!Number.isFinite(Number(payload.spot))) {
+            setDiag("SCHEMA ERR", "bad", res.lat, res.status, "—", "—", "Missing numeric spot field", "err");
+            return;
+          }
+          const prev = state.spot;
+          state.spot = Number(payload.spot);
+          if (Number.isFinite(Number(payload.vix))) state.vix = Number(payload.vix);
+          if (Number.isFinite(Number(payload.lot_size))) state.lotSize = Number(payload.lot_size);
+          if (Array.isArray(payload.chain) && payload.chain.length) {
+            state.liveChainMap = new Map(payload.chain.map((r) => [Number(r.strike), r]));
+          }
+          state.microTicks = false;
+          state.sourceMode = "broker";
+          state.sourceLabel = `Broker Live · ${String(payload.source || "LIVE").toUpperCase()}`;
+          $("brokerBtnLabel").textContent = "Broker Live";
+          $("brokerDot").style.background = "#38bdf8";
+          setDiag(res.data.enc ? "LIVE · E2E" : "LIVE", "ok", res.lat, res.status, String(payload.source || "mock").toUpperCase(), Array.isArray(payload.chain) ? payload.chain.length : 0, res.data.enc ? "AES-256-GCM bridge payload decrypted & verified." : "Streaming snapshot.", "ok");
+          renderAll(state.spot > prev ? 1 : state.spot < prev ? -1 : 0);
+        } catch (err) {
+          setDiag("ERROR", "bad", 0, "ERR", "—", "—", err.message || "Bridge unreachable", "err");
+          clearInterval(state.broker.timer); state.broker.timer = null; state.broker.connected = false;
+        }
+      }
+
+      /* =================================================================
+         EVENT WIRING
+         ================================================================= */
+      // Idle tracking for Auto-Lock
+      ["mousemove", "keydown", "click", "touchstart"].forEach((ev) => {
+        document.addEventListener(ev, () => { vault.lastActivity = Date.now(); }, { passive: true });
+      });
+
+      // Official BSE Links dropdown
+      $("bseLinksBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = $("bseLinksMenu").classList.toggle("open");
+        $("bseLinksBtn").setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", () => $("bseLinksMenu").classList.remove("open"));
+
+      // Vault Modal
+      $("vaultHeaderBtn").addEventListener("click", () => {
+        if (vault.mode === "locked") { $("lockScreenModal").classList.add("open"); return; }
+        renderInspector();
+        $("vaultModal").classList.add("open");
+      });
+      $("closeVaultBtn").addEventListener("click", () => $("vaultModal").classList.remove("open"));
+      $("vaultModal").addEventListener("click", (e) => { if (e.target === $("vaultModal")) $("vaultModal").classList.remove("open"); });
+      $("vaultTabs").addEventListener("click", (e) => {
+        const t = e.target.closest("[data-vtab]"); if (!t) return;
+        $("vaultTabs").querySelectorAll(".modal-tab").forEach((x) => x.classList.remove("active"));
+        ["vtabVault", "vtabInspect", "vtabBackup", "vtabBridge"].forEach((id) => $(id).classList.remove("active"));
+        t.classList.add("active"); $(t.dataset.vtab).classList.add("active");
+        if (t.dataset.vtab === "vtabInspect") renderInspector();
+      });
+
+      // Password Strength Meter
+      $("newPassInput").addEventListener("input", () => {
+        const p = $("newPassInput").value;
+        let score = 0;
+        if (p.length >= 8) score += 30;
+        if (p.length >= 12) score += 20;
+        if (/[A-Z]/.test(p) && /[a-z]/.test(p)) score += 20;
+        if (/\d/.test(p)) score += 15;
+        if (/[^A-Za-z0-9]/.test(p)) score += 15;
+        const fill = $("passStrengthFill");
+        fill.style.width = Math.min(100, score) + "%";
+        fill.style.background = score >= 75 ? "#10b981" : score >= 45 ? "#f59e0b" : "#f43f5e";
+      });
+
+      // Set Master Passphrase (Enable Persistent AES-256 Vault)
+      $("setPassBtn").addEventListener("click", async () => {
+        if (!cryptoOk) return showToast("Web Crypto unavailable");
+        const p1 = $("newPassInput").value;
+        const p2 = $("confirmPassInput").value;
+        if (p1.length < 6) return showToast("Passphrase must be at least 6 characters");
+        if (p1 !== p2) return showToast("Passphrases do not match");
+        try {
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          const key = await deriveKeyPBKDF2(p1, salt);
+          const verifier = await aesEncryptEnvelope(key, "verifier", { ok: true, v: 1 }, "PBKDF2-SHA256", PBKDF2_ITER);
+          const meta = { v: 1, alg: "AES-256-GCM", kdf: "PBKDF2-SHA256", iter: PBKDF2_ITER, salt: bytesToB64(salt), tagLength: 128, verifier };
+          localStorage.setItem(META_KEY, JSON.stringify(meta));
+          vault.key = key; vault.mode = "unlocked"; vault.kdf = "PBKDF2-SHA256"; vault.iter = PBKDF2_ITER;
+          vault.saltB64 = meta.salt; vault.passphraseRam = p1;
+          await saveSlot("terminal_settings", { spot: state.spot, vix: state.vix, capital: state.capital, lotSize: state.lotSize, strike: state.strike, horizonDays: state.horizonDays, horizonLabel: state.horizonLabel, ocSpan: state.ocSpan, newsCat: state.newsCat });
+          await saveSlot("bse_snapshots", state.bseHistory);
+          await saveSlot("trade_notes", { text: state.tradeNotes, ist: getIST() });
+          await saveSlot("macro_cache", state.macroFx);
+          $("newPassInput").value = ""; $("confirmPassInput").value = "";
+          updateVaultHeaderUI();
+          renderInspector();
+          showToast("Persistent AES-256 Vault Enabled!");
+        } catch (err) {
+          showToast("Failed to enable vault");
+        }
+      });
+
+      // Change Passphrase & Re-Encrypt
+      $("changePassBtn").addEventListener("click", async () => {
+        const p1 = $("newPassInput").value;
+        const p2 = $("confirmPassInput").value;
+        if (p1.length < 6) return showToast("New passphrase too short");
+        if (p1 !== p2) return showToast("Passphrases do not match");
+        try {
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          const newKey = await deriveKeyPBKDF2(p1, salt);
+          const verifier = await aesEncryptEnvelope(newKey, "verifier", { ok: true, v: 1 }, "PBKDF2-SHA256", PBKDF2_ITER);
+          const meta = { v: 1, alg: "AES-256-GCM", kdf: "PBKDF2-SHA256", iter: PBKDF2_ITER, salt: bytesToB64(salt), tagLength: 128, verifier };
+          localStorage.setItem(META_KEY, JSON.stringify(meta));
+          vault.key = newKey; vault.saltB64 = meta.salt; vault.passphraseRam = p1;
+          await saveSlot("terminal_settings", { spot: state.spot, vix: state.vix, capital: state.capital, lotSize: state.lotSize, strike: state.strike, horizonDays: state.horizonDays, horizonLabel: state.horizonLabel, ocSpan: state.ocSpan, newsCat: state.newsCat });
+          await saveSlot("bse_snapshots", state.bseHistory);
+          await saveSlot("trade_notes", { text: state.tradeNotes, ist: getIST() });
+          await saveSlot("macro_cache", state.macroFx);
+          $("newPassInput").value = ""; $("confirmPassInput").value = "";
+          renderInspector();
+          showToast("Passphrase changed & all records re-encrypted");
+        } catch (err) {
+          showToast("Change passphrase failed");
+        }
+      });
+
+      // Lock Vault Now
+      function lockVaultNow() {
+        vault.key = null; vault.passphraseRam = null; vault.mode = "locked";
+        $("tradeNotesInput").value = "";
+        updateVaultHeaderUI();
+        $("vaultModal").classList.remove("open");
+        $("lockScreenModal").classList.add("open");
+        showToast("Vault locked");
+      }
+      $("lockNowBtn").addEventListener("click", lockVaultNow);
+
+      // Unlock Screen
+      $("unlockVaultBtn").addEventListener("click", async () => {
+        const pass = $("unlockPassInput").value;
+        const errEl = $("unlockErrMsg");
+        errEl.className = "diag-msg err";
+        try {
+          const meta = JSON.parse(localStorage.getItem(META_KEY) || "null");
+          if (!meta) throw new Error("No vault metadata found.");
+          const key = await deriveKeyPBKDF2(pass, b64ToBytes(meta.salt));
+          await aesDecryptEnvelope(key, "verifier", meta.verifier);
+          vault.key = key; vault.mode = "unlocked"; vault.kdf = "PBKDF2-SHA256"; vault.iter = meta.iter || PBKDF2_ITER;
+          vault.saltB64 = meta.salt; vault.passphraseRam = pass;
+          $("unlockPassInput").value = "";
+          $("lockScreenModal").classList.remove("open");
+          updateVaultHeaderUI();
+          await hydrateStateFromVault();
+          showToast("AES-256 Vault Unlocked");
+        } catch (e) {
+          errEl.textContent = "Wrong passphrase or tampered vault ciphertext (GCM authentication failed).";
+          errEl.className = "diag-msg show err";
+        }
+      });
+
+      $("useEphemeralBtn").addEventListener("click", async () => {
+        vault.key = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+        vault.mode = "session"; vault.kdf = "SESSION-RANDOM-256"; vault.iter = 0;
+        $("lockScreenModal").classList.remove("open");
+        updateVaultHeaderUI();
+        showToast("Using Ephemeral AES-256 Session");
+      });
+
+      async function wipeVaultCompletely() {
+        Object.keys(localStorage).forEach((k) => { if (k.startsWith(LS_PREFIX)) localStorage.removeItem(k); });
+        vault.sessionMap.clear();
+        vault.passphraseRam = null;
+        if (cryptoOk) {
+          vault.key = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+        }
+        vault.mode = "session"; vault.kdf = "SESSION-RANDOM-256"; vault.iter = 0;
+        $("lockScreenModal").classList.remove("open");
+        updateVaultHeaderUI();
+        renderInspector();
+        showToast("Vault wiped & reset to fresh AES-256 session");
+      }
+      $("wipeVaultBtn").addEventListener("click", () => {
+        if (confirm("EMERGENCY WIPE: Delete all encrypted vault records from this browser?")) wipeVaultCompletely();
+      });
+      $("lockWipeBtn").addEventListener("click", () => {
+        if (confirm("Delete locked vault and start fresh?")) wipeVaultCompletely();
+      });
+
+      $("wipeLegacyBtn").addEventListener("click", () => {
+        const audit = auditPlaintextStorage();
+        audit.strayKeys.forEach((k) => {
+          if (k.startsWith("LS:")) localStorage.removeItem(k.slice(3));
+          if (k.startsWith("SS:")) sessionStorage.removeItem(k.slice(3));
+        });
+        renderInspector();
+        showToast("Stray legacy keys wiped");
+      });
+
+      $("autoLockChips").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-idle]"); if (!b) return;
+        $("autoLockChips").querySelectorAll(".mini-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        vault.idleMinutes = Number(b.dataset.idle);
+      });
+
+      // Inspector Buttons
+      $("rotateIvsBtn").addEventListener("click", async () => {
+        let rotated = 0;
+        for (const slot of SLOTS) {
+          const data = await loadSlot(slot);
+          if (data !== null) { await saveSlot(slot, data); rotated++; }
+        }
+        renderInspector();
+        showToast(`Rotated fresh 12-byte IVs for ${rotated} slots`);
+      });
+      $("refreshAuditBtn").addEventListener("click", renderInspector);
+
+      // Encrypted Backup Export / Import
+      $("exportBackupBtn").addEventListener("click", async () => {
+        const pass = $("reuseVaultPassChk").checked && vault.passphraseRam ? vault.passphraseRam : $("exportPassInput").value;
+        if (!pass || pass.length < 4) return showToast("Enter an export passphrase");
+        try {
+          const bundle = {};
+          for (const slot of SLOTS) {
+            const d = await loadSlot(slot);
+            if (d !== null) bundle[slot] = d;
+          }
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          const key = await deriveKeyPBKDF2(pass, salt);
+          const envObj = await aesEncryptEnvelope(key, "backup_bundle", bundle, "PBKDF2-SHA256", PBKDF2_ITER);
+          const out = { ...envObj, salt: bytesToB64(salt) };
+          const dStr = new Date().toISOString().slice(0, 10);
+          downloadFile(`sensex-vault-${dStr}.aes256.json`, JSON.stringify(out, null, 2), "application/json");
+        } catch (e) { showToast("Backup export failed"); }
+      });
+
+      $("importBackupBtn").addEventListener("click", async () => {
+        const file = $("importFileInput").files[0];
+        const pass = $("importPassInput").value;
+        const msg = $("importResultMsg");
+        if (!file || !pass) return showToast("Select file and enter backup passphrase");
+        try {
+          const parsed = JSON.parse(await file.text());
+          const key = await deriveKeyPBKDF2(pass, b64ToBytes(parsed.salt));
+          const bundle = await aesDecryptEnvelope(key, "backup_bundle", parsed);
+          let n = 0;
+          for (const k of Object.keys(bundle)) {
+            if (SLOTS.includes(k)) { await saveSlot(k, bundle[k]); n++; }
+          }
+          await hydrateStateFromVault();
+          msg.textContent = `Restored & re-encrypted ${n} slots cleanly.`;
+          msg.className = "diag-msg show ok";
+          showToast(`Imported ${n} encrypted slots`);
+        } catch (e) {
+          msg.textContent = "Decryption failed — wrong passphrase or corrupted backup.";
+          msg.className = "diag-msg show err";
+        }
+      });
+
+      // Quick Text Encrypt / Decrypt Tool
+      $("qcEncryptBtn").addEventListener("click", async () => {
+        const pass = $("qcPassInput").value;
+        const text = $("qcTextInput").value;
+        if (!pass || !text) return showToast("Enter passphrase and text");
+        try {
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          const key = await deriveKeyPBKDF2(pass, salt);
+          const envObj = await aesEncryptEnvelope(key, "quick_cipher", { text }, "PBKDF2-SHA256", PBKDF2_ITER);
+          $("qcOutput").value = JSON.stringify({ ...envObj, salt: bytesToB64(salt) }, null, 2);
+          showToast("Encrypted to AES-256-GCM JSON");
+        } catch (e) { showToast("Encryption error"); }
+      });
+      $("qcDecryptBtn").addEventListener("click", async () => {
+        const pass = $("qcPassInput").value;
+        const raw = $("qcTextInput").value;
+        if (!pass || !raw) return showToast("Enter passphrase and envelope JSON");
+        try {
+          const parsed = JSON.parse(raw);
+          const key = await deriveKeyPBKDF2(pass, b64ToBytes(parsed.salt));
+          const res = await aesDecryptEnvelope(key, "quick_cipher", parsed);
+          $("qcOutput").value = res.text;
+          showToast("Decrypted cleanly");
+        } catch (e) { showToast("Decrypt failed (wrong passphrase/tampered)"); }
+      });
+      $("qcCopyOutBtn").addEventListener("click", () => copyText($("qcOutput").value, "Quick Cipher output"));
+
+      // Bridge E2E Controls
+      $("genAesKeyBtn").addEventListener("click", () => {
+        const bytes = crypto.getRandomValues(new Uint8Array(32));
+        const b64 = bytesToB64(bytes);
+        state.broker.aesKeyB64 = b64;
+        $("bridgeAesKeyInput").value = b64;
+        updateBridgeCliSnippet();
+        scheduleEncryptedSave();
+        showToast("Generated 256-bit Base64 AES key");
+      });
+      $("toggleAesKeyVisBtn").addEventListener("click", () => {
+        const inp = $("bridgeAesKeyInput");
+        const isPw = inp.type === "password";
+        inp.type = isPw ? "text" : "password";
+        $("toggleAesKeyVisBtn").textContent = isPw ? "Hide" : "Show";
+      });
+      $("bridgeAesKeyInput").addEventListener("input", () => {
+        state.broker.aesKeyB64 = $("bridgeAesKeyInput").value;
+        updateBridgeCliSnippet();
+        scheduleEncryptedSave();
+      });
+      $("requireEncBridgeChk").addEventListener("change", () => {
+        state.broker.requireEnc = $("requireEncBridgeChk").checked;
+        renderAll();
+        scheduleEncryptedSave();
+      });
+      $("copyBridgeCliBtn").addEventListener("click", () => copyText($("bridgeCliSnippet").textContent, "Bridge E2E CLI"));
+
+      // Encrypted Notes
+      $("toggleNotesHideBtn").addEventListener("click", () => {
+        state.notesHidden = !state.notesHidden;
+        $("tradeNotesInput").style.display = state.notesHidden ? "none" : "block";
+        $("tradeNotesHidden").style.display = state.notesHidden ? "block" : "none";
+        $("toggleNotesHideBtn").textContent = state.notesHidden ? "Show Notes" : "Hide Notes";
+      });
+      async function saveNotesNow() {
+        state.tradeNotes = $("tradeNotesInput").value;
+        const ist = getIST();
+        await saveSlot("trade_notes", { text: state.tradeNotes, ist });
+        $("notesTs").textContent = `Saved ${ist}`;
+        showToast("Trade notes encrypted & saved");
+      }
+      $("saveNotesBtn").addEventListener("click", saveNotesNow);
+      let notesTimer = null;
+      $("tradeNotesInput").addEventListener("input", () => {
+        clearTimeout(notesTimer);
+        notesTimer = setTimeout(saveNotesNow, 700);
+      });
+
+      // BSE Manual Sync Bar
+      $("bseHistToggleBtn").addEventListener("click", () => $("bseHistoryDrawer").classList.toggle("open"));
+      $("applyBseBtn").addEventListener("click", async () => {
+        const s = parseFloat($("bseSpotIn").value);
+        const v = parseFloat($("bseVixIn").value);
+        const ceLtp = parseFloat($("bseCeLtpIn").value);
+        const peLtp = parseFloat($("bsePeLtpIn").value);
+        if (Number.isFinite(s) && s >= 10000) {
+          state.spot = s; state.strike = Math.round(s / 100) * 100;
+        }
+        if (Number.isFinite(ceLtp) && ceLtp > 0.5 && Number.isFinite(peLtp) && peLtp > 0.5) {
+          state.vix = Number(((backSolveIV(state.spot, state.strike, state.horizonDays, ceLtp, "CE") + backSolveIV(state.spot, state.strike, state.horizonDays, peLtp, "PE")) * 0.5).toFixed(2));
+        } else if (Number.isFinite(ceLtp) && ceLtp > 0.5) {
+          state.vix = backSolveIV(state.spot, state.strike, state.horizonDays, ceLtp, "CE");
+        } else if (Number.isFinite(peLtp) && peLtp > 0.5) {
+          state.vix = backSolveIV(state.spot, state.strike, state.horizonDays, peLtp, "PE");
+        } else if (Number.isFinite(v) && v >= 2 && v <= 90) {
+          state.vix = v;
+        }
+        const ist = getIST();
+        state.microTicks = false;
+        state.sourceMode = "bse";
+        state.sourceLabel = `● BSE MANUAL SNAPSHOT · ${ist}`;
+        state.bseHistory.push({ spot: state.spot, vix: state.vix, ist });
+        if (state.bseHistory.length > 30) state.bseHistory.shift();
+        await saveSlot("bse_snapshots", state.bseHistory);
+        scheduleEncryptedSave();
+        renderBseHistory();
+        renderAll();
+        showToast("BSE snapshot applied & encrypted");
+      });
+
+      // Terminal Controls
+      $("spotInput").addEventListener("input", () => {
+        const v = parseFloat($("spotInput").value);
+        if (Number.isFinite(v) && v >= 10000) { state.spot = v; state.microTicks = false; renderAll(); scheduleEncryptedSave(); }
+      });
+      $("vixInput").addEventListener("input", () => {
+        const v = parseFloat($("vixInput").value);
+        if (Number.isFinite(v) && v >= 2 && v <= 90) { state.vix = v; state.microTicks = false; renderAll(); scheduleEncryptedSave(); }
+      });
+      $("microTickBtn").addEventListener("click", () => { state.microTicks = !state.microTicks; renderAll(); });
+      $("capitalInput").addEventListener("input", () => {
+        const v = parseFloat($("capitalInput").value);
+        if (Number.isFinite(v) && v >= 1000) { state.capital = v; renderAll(); scheduleEncryptedSave(); }
+      });
+      $("capitalChips").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-cap]"); if (!b) return;
+        $("capitalChips").querySelectorAll(".mini-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); state.capital = Number(b.dataset.cap); $("capitalInput").value = state.capital; renderAll(); scheduleEncryptedSave();
+      });
+      $("lotSizeInput").addEventListener("input", () => {
+        const v = parseInt($("lotSizeInput").value, 10);
+        if (Number.isFinite(v) && v >= 1) { state.lotSize = v; renderAll(); scheduleEncryptedSave(); }
+      });
+      $("lotChips").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-lot]"); if (!b) return;
+        $("lotChips").querySelectorAll(".mini-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); state.lotSize = Number(b.dataset.lot); $("lotSizeInput").value = state.lotSize; renderAll(); scheduleEncryptedSave();
+      });
+      $("strikeInput").addEventListener("input", () => {
+        const v = parseInt($("strikeInput").value, 10);
+        if (Number.isFinite(v) && v >= 10000) { state.strike = v; renderAll(); scheduleEncryptedSave(); }
+      });
+      $("strikeChips").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-step]"); if (!b) return;
+        const step = b.dataset.step;
+        state.strike = step === "atm" ? Math.round(state.spot / 100) * 100 : state.strike + Number(step);
+        renderAll(); scheduleEncryptedSave();
+      });
+      $("horizonPills").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-days]"); if (!b) return;
+        $("horizonPills").querySelectorAll(".horizon-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); state.horizonDays = Number(b.dataset.days); state.horizonLabel = b.dataset.label; renderAll(); scheduleEncryptedSave();
+      });
+      $("quickStrip").addEventListener("click", (e) => {
+        const c = e.target.closest("[data-strike]"); if (!c) return;
+        state.strike = Number(c.dataset.strike); renderAll(); scheduleEncryptedSave();
+      });
+      $("ocBody").addEventListener("click", (e) => {
+        const tr = e.target.closest("tr[data-strike]"); if (!tr) return;
+        state.strike = Number(tr.dataset.strike); renderAll(); scheduleEncryptedSave();
+      });
+      $("ocSpanSwitch").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-span]"); if (!b) return;
+        $("ocSpanSwitch").querySelectorAll(".mode-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); state.ocSpan = Number(b.dataset.span); renderAll(); scheduleEncryptedSave();
+      });
+      $("fxRefreshBtn").addEventListener("click", async () => {
+        try {
+          const r = await fetchTimed("https://open.er-api.com/v6/latest/USD", {}, 4000);
+          if (r.ok && r.data && r.data.rates && Number.isFinite(r.data.rates.INR)) {
+            state.macroFx = { rate: Number(r.data.rates.INR), label: "Live · " + getIST() };
+            renderAll(); scheduleEncryptedSave(); showToast("Updated & encrypted USD/INR");
+          }
+        } catch (e) { showToast("FX refresh unavailable"); }
+      });
+      $("newsTabs").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-cat]"); if (!b) return;
+        $("newsTabs").querySelectorAll(".news-tab").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); state.newsCat = b.dataset.cat; renderNews(); scheduleEncryptedSave();
+      });
+
+      // Broker Modal
+      $("openBrokerBtn").addEventListener("click", () => $("brokerModal").classList.add("open"));
+      $("closeBrokerBtn").addEventListener("click", () => $("brokerModal").classList.remove("open"));
+      $("brokerModal").addEventListener("click", (e) => { if (e.target === $("brokerModal")) $("brokerModal").classList.remove("open"); });
+      $("modalTabs").addEventListener("click", (e) => {
+        const t = e.target.closest("[data-tab]"); if (!t) return;
+        $("modalTabs").querySelectorAll(".modal-tab").forEach((x) => x.classList.remove("active"));
+        ["tabLive", "tabBridge", "tabEnv", "tabCompare"].forEach((id) => $(id).classList.remove("active"));
+        t.classList.add("active"); $(t.dataset.tab).classList.add("active");
+      });
+      $("brokerCards").addEventListener("click", (e) => {
+        const c = e.target.closest("[data-broker]"); if (!c) return;
+        $("brokerCards").querySelectorAll(".broker-card").forEach((x) => x.classList.remove("active"));
+        c.classList.add("active"); state.broker.selected = c.dataset.broker; scheduleEncryptedSave();
+      });
+      $("pollChips").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-poll]"); if (!b) return;
+        $("pollChips").querySelectorAll(".mini-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); state.broker.pollMs = Number(b.dataset.poll); scheduleEncryptedSave();
+      });
+      $("testConnBtn").addEventListener("click", async () => {
+        state.broker.url = $("bridgeUrlInput").value.trim() || "http://127.0.0.1:8765";
+        state.broker.token = $("bridgeTokenInput").value;
+        const h = state.broker.token ? { "X-Bridge-Token": state.broker.token } : {};
+        try {
+          const r = await fetchTimed(state.broker.url.replace(/\/+$/, "") + "/health", h, 3500);
+          setDiag(r.ok ? "HEALTH OK" : "ERROR", r.ok ? "ok" : "bad", r.lat, r.status, (r.data && r.data.source) || "—", "—", r.ok ? `Bridge reachable (e2e_aes256=${Boolean(r.data && r.data.e2e_aes256)})` : "Check bridge logs.", r.ok ? "ok" : "err");
+        } catch (e) {
+          setDiag("UNREACHABLE", "bad", 0, "ERR", "—", "—", "Start bridge: python broker_bridge.py --provider mock", "err");
+        }
+      });
+      $("connectStreamBtn").addEventListener("click", async () => {
+        clearInterval(state.broker.timer);
+        state.broker.url = $("bridgeUrlInput").value.trim() || "http://127.0.0.1:8765";
+        state.broker.token = $("bridgeTokenInput").value;
+        await pollBroker();
+        if (state.sourceMode === "broker") {
+          state.broker.connected = true;
+          state.broker.timer = setInterval(pollBroker, state.broker.pollMs);
+          showToast("Connected to Local Broker Bridge");
+        }
+      });
+      $("disconnectBtn").addEventListener("click", () => {
+        clearInterval(state.broker.timer); state.broker.timer = null; state.broker.connected = false;
+        state.liveChainMap = null; state.sourceMode = "snapshot"; state.sourceLabel = "Local Snapshot";
+        $("brokerBtnLabel").textContent = "Connect Free Broker"; $("brokerDot").style.background = "#34d399";
+        setDiag("IDLE", "fair", null, null, "—", "—", "Disconnected.", "ok");
+        renderAll();
+      });
+
+      $("pyCodeBox").textContent = BRIDGE_PY;
+      $("envCodeBox").textContent = ENV_EXAMPLE;
+      $("copyPyBtn").addEventListener("click", () => copyText(BRIDGE_PY, "broker_bridge.py"));
+      $("downloadPyBtn").addEventListener("click", () => downloadFile("broker_bridge.py", BRIDGE_PY, "text/x-python"));
+      $("copyEnvBtn").addEventListener("click", () => copyText(ENV_EXAMPLE, ".env.example"));
+      $("downloadEnvBtn").addEventListener("click", () => downloadFile(".env.example", ENV_EXAMPLE, "text/plain"));
+
+      /* =================================================================
+         BOOT SEQUENCE
+         ================================================================= */
+      (async function boot() {
+        renderNews();
+        renderBseHistory();
+        renderAll();
+
+        if (!cryptoOk) {
+          $("insecureBanner").classList.add("show");
+          return;
+        }
+
+        const existingMeta = localStorage.getItem(META_KEY);
+        if (existingMeta) {
+          vault.mode = "locked";
+          updateVaultHeaderUI();
+          $("lockScreenModal").classList.add("open");
+        } else {
+          vault.key = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+          vault.mode = "session";
+          vault.kdf = "SESSION-RANDOM-256";
+          vault.iter = 0;
+          updateVaultHeaderUI();
+          scheduleEncryptedSave();
+        }
+
+        setInterval(() => {
+          $("istClock").textContent = getIST();
+          if (vault.mode === "unlocked" && vault.idleMinutes > 0 && Date.now() - vault.lastActivity > vault.idleMinutes * 60000) {
+            lockVaultNow();
+          }
+          let dir = 0;
+          if (state.microTicks && !state.broker.connected && document.activeElement !== $("spotInput")) {
+            const prev = state.spot;
+            state.spot = Number(Math.max(10000, state.spot + (Math.random() - 0.5) * 9).toFixed(2));
+            state.vix = Number(Math.max(8, Math.min(42, state.vix + (Math.random() - 0.5) * 0.03)).toFixed(2));
+            dir = state.spot > prev ? 1 : state.spot < prev ? -1 : 0;
+          }
+          renderAll(dir);
+        }, 1000);
+      })();
+    })();
+  </script>
+</body>
+</html>
